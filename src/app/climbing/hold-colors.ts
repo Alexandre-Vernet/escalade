@@ -12,6 +12,7 @@ export const HOLD_COLOR_HEX: Record<HoldColor, string> = {
   orange: '#f08a1c',
   mauve: '#9b59b6',
   rose: '#e865a8',
+  blanc: '#f2f2f2',
   gris: '#9a9a9a',
   marron: '#7a4a2b',
 };

@@ -1,5 +1,5 @@
-// La salle note « 3 » et « 4 » sans lettre : on les range comme « 3a » et « 4a ».
-const GRADE_PATTERN = /^([3-9])(?:([abc])(\+?))?$/;
+// La salle note « 3 », « 4 » ou « 4+ » sans lettre : on les range comme « 3a », « 4a » ou « 4a+ ».
+const GRADE_PATTERN = /^([3-9])([abc])?(\+?)$/;
 const LETTER_RANK: Record<string, number> = { a: 0, b: 1, c: 2 };
 const STEPS_PER_NUMBER = 6;
 

@@ -14,6 +14,13 @@ describe('gradeRank', () => {
     expect(gradeRank('4')!).toBeLessThan(gradeRank('4a+')!);
   });
 
+  it('lit « 3+ » et « 4+ » comme « 3a+ » et « 4a+ »', () => {
+    expect(gradeRank('3+')).toBe(gradeRank('3a+'));
+    expect(gradeRank('4+')).toBe(gradeRank('4a+'));
+    expect(gradeRank('4+')!).toBeGreaterThan(gradeRank('4')!);
+    expect(gradeRank('+')).toBeNull();
+  });
+
   it('ignore la casse et les espaces', () => {
     expect(gradeRank(' 6A+ ')).toBe(gradeRank('6a+'));
   });

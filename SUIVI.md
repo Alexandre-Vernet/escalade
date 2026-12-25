@@ -5,12 +5,15 @@ Dernière mise à jour : 25/12/2026.
 
 ## État actuel
 
-- Plan interactif de la salle d'Albi : **fait** (plan SVG + 42 relais + 131 voies).
-- Détail d'une voie et ajout à la séance du jour : **fait** (adapté aux vraies données).
+- Plan interactif de la salle d'Albi : **fait** pour les voies (42 relais, 131 voies) et
+  les blocs (10 secteurs, 59 blocs), avec une bascule Voie / Bloc.
+- **Numéros des secteurs de blocs à vérifier** : seul le S7 est certain (voir Remarques).
+- Détail d'une voie ou d'un bloc et ajout à la séance du jour : **fait**.
 - Page « Séance » : **fonctionne**, mais les mètres grimpés valent 0 (hauteurs inconnues).
 - Statistiques et évolution : **à faire**.
-- Tests : 33 passent. Build de production : OK.
-- Git : tout est commité (`a0a4444`, `5c867f3` carte, `4bf3070` CI/Docker), sauf `carte.html`.
+- Tests : 41 passent. Build de production : OK.
+- Git : voies, CI et Docker commités (`a0a4444`, `5c867f3`, `4bf3070`). **Non commité** : le
+  plan des blocs, `bloc.jpg` et `carte.html`.
 
 ## Journal d'avancement
 
@@ -50,7 +53,34 @@ Ces fichiers venaient d'un autre projet (« la-liste-a-mamie ») et n'étaient p
   `/seance` vers `index.html`, affichage de l'appli sans erreur CSP, workflows validés par
   actionlint.
 
+### 25/12/2026 — section « Bloc »
+
+- Plan des blocs redessiné en SVG (`public/plan-albi-blocs.svg`) d'après `bloc.jpg` : le
+  haut de la salle est identique au plan des voies, le bas est remplacé par la salle de
+  blocs.
+- 59 blocs extraits de `carte.html` (secteurs S1–S7, S9, S12, S13) vers `gym-data.ts`.
+- Bascule Voie / Bloc sur la page Plan ; changer de plan efface la sélection.
+- Modèle : `Sector` gagne `discipline` et `number`, ids préfixés (`R3`, `S7`) pour éviter
+  les collisions ; `RouteService.sectorsOf()` ; styles de blocs (classic, coordo, physic,
+  technic, tricky) et couleur blanche ajoutés ; cotations « 3+ » et « 4+ » acceptées.
+- Message de confirmation rendu neutre (« Ajouté à ta séance : … »), valable pour un bloc.
+- Vérifié : tests, build, et superposition des points sur le SVG comparée à `bloc.jpg`.
+
 ## Remarques
+
+### Plan des blocs : numéros à vérifier
+
+- Sur `bloc.jpg` (430 px de large), les numéros des points sont illisibles. **Seul le
+  secteur 7 est certain** : c'est le point bleu sélectionné, reconnu car ses 5 blocs
+  (5a bleu, 5c jaune, 6b+ bleu, 6c mauve, 7b noir) correspondent à la liste de la capture.
+- Les 9 autres numéros sont une **hypothèse** : sens horaire depuis le haut à gauche de la
+  salle (S1 à S6 autour de la salle, S7 sur l'îlot central, puis S9 et S12 sur l'îlot,
+  S13 près du bloc gris). Un secteur mal placé affiche les blocs d'un autre point.
+- Pour corriger : le tableau `BLOC_DOTS_ON_ROOM` du script de génération donne la position
+  de chaque point ; dans `gym-data.ts`, il suffit d'échanger les `x`/`y` des secteurs
+  concernés.
+- Il y a 10 points sur le plan pour 10 secteurs : les numéros 8, 10 et 11 n'existent pas
+  dans la source.
 
 ### Déploiement
 
@@ -76,8 +106,10 @@ Ces fichiers venaient d'un autre projet (« la-liste-a-mamie ») et n'étaient p
   du relais 11 n'a ni style ni profil.
 - **Libellés devinés** : « conti » devient « continuité » et « rési » devient
   « résistance ». À confirmer.
-- **Blocs non repris** : `carte.html` liste 59 blocs (secteurs S1 à S13), mais on n'a pas leur
-  plan.
+- **Hauteur des blocs** : inconnue elle aussi. Faut-il compter des mètres pour un bloc ?
+  Aujourd'hui, un bloc ajouté vaut 0 m.
+- **Anciens relais** : les ids des secteurs ont changé (`3` devient `R3`) ; sans effet sur
+  les montées enregistrées, qui ne retiennent que l'id de la voie.
 - **Précision du plan** : le SVG est tracé à l'œil sur une capture, donc approximatif
   (quelques pixels). Les positions des relais sont relevées de la même façon.
 - **Couleurs des prises** : les codes hexadécimaux sont choisis par moi, pas ceux de
@@ -101,20 +133,11 @@ Ces fichiers venaient d'un autre projet (« la-liste-a-mamie ») et n'étaient p
 - **Fins de ligne** : Git signale LF → CRLF sur tous les fichiers. Un `.gitattributes`
   réglerait le sujet.
 
-### Dépôt
-
-- `carte.html` (186 Ko, page de l'appli de la salle) n'est pas commité : décision à prendre.
-  `carte.jpg` est ajouté à l'index mais pas commité.
-- Fichiers Docker et GitHub Actions : vérifiés et corrigés (voir le journal plus haut).
-  Nouveau fichier : `security-headers.conf`.
-
 ## Questions ouvertes
 
 1. As-tu les hauteurs des voies (par mur, par relais ou voie par voie) ?
-2. Où est le relais 25 sur le plan ?
-3. « conti » = continuité et « rési » = résistance : exact ?
-4. Veux-tu aussi les blocs (il faudrait leur plan) ?
-5. Faut-il versionner `carte.html` et `carte.jpg` dans le dépôt ?
+2. « conti » = continuité et « rési » = résistance : exact ?
+3. Les blocs doivent-ils compter dans les mètres grimpés ?
 
 ## Prochaines étapes possibles
 

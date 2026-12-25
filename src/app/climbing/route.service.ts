@@ -1,7 +1,7 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { compareGrades } from './grade';
 import { ROUTES, SECTORS } from './gym-data';
-import { ClimbRoute, Sector } from './route.model';
+import { ClimbRoute, Discipline, Sector } from './route.model';
 
 @Injectable({ providedIn: 'root' })
 export class RouteService {
@@ -11,6 +11,10 @@ export class RouteService {
   private readonly routesById = computed(
     () => new Map(this.routes().map((route) => [route.id, route])),
   );
+
+  sectorsOf(discipline: Discipline): Sector[] {
+    return this.sectors().filter((sector) => sector.discipline === discipline);
+  }
 
   routesOfSector(sectorId: string): ClimbRoute[] {
     return this.routes()

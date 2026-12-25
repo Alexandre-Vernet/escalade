@@ -1,0 +1,5337 @@
+
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- En-tête classique -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF">
+  <title>My Climbing List</title>
+
+  <!-- Mute log (doit-être le premier script importé)-->
+  <script>const LOG = false;</script>
+
+  <!-- Redirection vers le guide d'installation iOS -->
+  <script src="/static/base/js/init/installGuideRedirection.3a125b254064.js"></script>
+
+  <!-- Chargement des composants JS (doit-être importé avant registerServiceWorker.js) -->
+
+  <!-- Gestion des appareils non-mobile -->
+  <script src="/static/base/js/init/mobileDetection.9817412be1b7.js"></script>
+
+  <!-- Popup d'avertissement android -->
+  <script src="/static/base/js/init/warningAndroid.0ecd8cde4296.js"></script>
+
+  <!-- Initialisation de la fonction preloadView -->
+  <script src="/static/base/js/utils/preloadView.130e6c4282bf.js"></script>
+
+  <!-- Utilitaires pour la gestion des mises à jour du cache [SW] -->
+  <script src="/static/base/js/utils/checkCacheLifeTime.cd036f814495.js"></script>
+  <script src="/static/base/js/utils/checkServiceWorkerVersion.36b04665ff1b.js"></script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="/static/base/media/fav/fav.497cb5f585be.svg">
+
+  <!-- CSS de base -->
+  <link rel="stylesheet" href="/static/base/css/main/reset.521c82572ccf.css">
+  <link rel="stylesheet" href="/static/base/css/main/main.16e370a916dd.css">
+
+  <!-- PWA configuration -->
+  <link rel="manifest" href="/manifest.json">
+
+  <script src="/register-service-worker.js"></script>
+
+
+  <!-- iOS configuration -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Altissimo">
+  <link rel="apple-touch-icon" href="/static/base/pwa/icons/icon-1024x1024.d441612534a6.png">
+
+  <!-- Splash Screens iOS -->
+  <link rel="apple-touch-startup-image" media="screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/static/base/pwa/iOS_splash_screens/iPhone_17_Pro_Max__iPhone_16_Pro_Max_splash_screen.872c5bc530f3.png">
+  <link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/static/base/pwa/iOS_splash_screens/iPhone_17_Pro__iPhone_17__iPhone_16_Pro_splash_screen.0a508db940e1.png">
+  <link rel="apple-touch-startup-image" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/static/base/pwa/iOS_splash_screens/iPhone_16_Plus__iPhone_15_Pro_Max__iPhone_15_Plus__iPhone_14_Pro_Max_splash_screen.80dbcabefab3.png">
+  <link rel="apple-touch-startup-image" media="screen and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/static/base/pwa/iOS_splash_screens/iPhone_Air_splash_screen.3100327d0cfd.png">
+  <link rel="apple-touch-startup-image" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/static/base/pwa/iOS_splash_screens/iPhone_16__iPhone_15_Pro__iPhone_15__iPhone_14_Pro_splash_screen.a0cbfa5043b3.png">
+  <link rel="apple-touch-startup-image" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/static/base/pwa/iOS_splash_screens/iPhone_14_Plus__iPhone_13_Pro_Max__iPhone_12_Pro_Max_splash_screen.c73a043dec64.png">
+  <link rel="apple-touch-startup-image" media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/static/base/pwa/iOS_splash_screens/iPhone_16e__iPhone_14__iPhone_13_Pro__iPhone_13__iPhone_12_Pro__iPhone_12_splash_screen.35f327b87fd4.png">
+  <link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/static/base/pwa/iOS_splash_screens/iPhone_13_mini__iPhone_12_mini__iPhone_11_Pro__iPhone_XS__iPhone_X_splash_screen.f3be7ed7510c.png">
+  <link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/static/base/pwa/iOS_splash_screens/iPhone_11_Pro_Max__iPhone_XS_Max_splash_screen.2c48ce5fd8ea.png">
+  <link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/static/base/pwa/iOS_splash_screens/iPhone_11__iPhone_XR_splash_screen.95daf3a87d09.png">
+  <link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/static/base/pwa/iOS_splash_screens/iPhone_8_Plus__iPhone_7_Plus__iPhone_6s_Plus__iPhone_6_Plus_splash_screen.7ec606576677.png">
+  <link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/static/base/pwa/iOS_splash_screens/iPhone_8__iPhone_7__iPhone_6s__iPhone_6__4.7__iPhone_SE_splash_screen.e1bdbc7ad5b9.png">
+
+  <!-- Android configuration -->
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- BootStrap v5 -->
+  <link rel="stylesheet" href="/static/base/css/bootstrap/bootstrap.min.edf0779261db.css">
+  <script src="/static/base/js/bootstrap/bootstrap.bundle.min.1994b024f8ad.js"></script>
+
+  <!-- Font Awesome Pro v6.1.2 -->
+  <link rel="stylesheet" href="/static/base/icon_fa/css/all.41384c0fe135.css" />
+
+  <!-- Charger les chemins en intégrant les hash -->
+  <style>
+    :root {
+      --auth-bg-url: url("/static/custom_auth/media/background.3b8ea1ad55a0.jpg");
+      --catch-all-bg-url: url("/static/catch_all/media/background.4c52e14d2b88.png");
+    }
+  </style>
+
+  <!-- Ajouts spécifiques -->
+
+
+  <!-- Chargement des fichiers CSS spécifiques -->
+  <link rel="stylesheet" href="/static/base/css/core/core.2bdb82e0c39a.css">
+
+  <!-- Chargement des composants JS -->
+
+  <!-- Initialisation du localStorage -->
+  <script type="module" src="/static/base/js/localStorage/viewportDimensions.32d37914f96a.js"></script>
+  <script type="module" src="/static/base/js/localStorage/initLocalStorage.09d4f604b6fa.js"></script>
+
+  <!-- Initialisation des fonctions utilitaires -->
+  <script src="/static/base/js/utils/storageUtils.aaeb1b1ac4d0.js"></script>
+  <script src="/static/base/js/utils/cookieUtils.6effbbb1417a.js"></script>
+
+  <!-- Chargement des modules -->
+
+  <script src="/static/base/js/bootstrap/initTooltips.8c784c61ba77.js"></script>
+
+  <script src="/static/base/js/plotly/plotly-2.34.0.min.aab4527cea59.js"></script>
+
+  <!-- Initialisation des composants principaux -->
+
+  <script src="/static/core/js/core/backLink/lastPage.2c0d1418ad71.js"></script>
+  <script src="/static/core/js/core/backLink/backLink.fd1aefb8a561.js"></script>
+  <script src="/static/core/js/core/backLink/hideProfileLink.67bcfb4eb595.js"></script>
+
+  <script type="module" src="/static/core/js/core/linkHandler/linkDetection.47fd3ffd5cef.js"></script>
+
+  <script src="/static/core/js/core/errorHandler/csrfErrorChecker.1f0bbedcee58.js"></script>
+
+  <script src="/static/core/js/core/logbookList/listeners.3f66bbe38d03.js"></script>
+  <script src="/static/core/js/core/logbookList/scrollTo.9281055e9deb.js"></script>
+
+  <script src="/static/core/js/core/pullToRefresh/pullToRefresh.ed40ef17da35.js"></script>
+
+  <link rel="stylesheet" href="/static/core/css/guidebook/main.3caa5af93aa7.css">
+  <link rel="stylesheet" href="/static/core/css/guidebook/list.cb97f5cf5063.css">
+  <link rel="stylesheet" href="/static/core/css/guidebook/map.14ccffd35b6f.css">
+  <link rel="stylesheet" href="/static/core/css/guidebook/svg.ab07996b8755.css">
+
+  <!-- Données relatives au plan -->
+  <meta name="salle_id" content="4">
+
+</head>
+<div class="spinner-wrapper">
+  <div class="d-flex flex-column align-items-center">
+    <div class="spinner-grow mb-3" role="status" style="color: #EE7f00"></div>
+    <p class="fs-5 text-center spinner-text">
+      <strong>Un instant…</strong>
+    </p>
+  </div>
+</div>
+<body>
+<!-- Popup d'avertissement -->
+
+
+<div id="installPopup" class="modal fade" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered m-3">
+    <div class="modal-content shadow-lg">
+      <div class="modal-header justify-content-center">
+        <h5 class="modal-title">Améliorez votre expérience</h5>
+      </div>
+      <div class="modal-body">
+        <div class="text-body" style="white-space: pre-line; line-height: 1.25;">
+          <p class="m-0">Pour une utilisation optimale, nous vous recommandons d’installer cette application via votre navigateur.</p>
+          <p class="m-0">Pour cela :</p>
+          <p class="m-0 ms-3">Ouvrez le menu du navigateur (souvent une icône à trois points en haut à droite)</p>
+          <p class="m-0 ms-3">Sélectionnez 'Installer l'application' ou 'Ajouter à l'écran d'accueil'</p>
+          <p class="m-0 mt-4 text-muted" style="font-size: .9rem;">
+            Si vous avez installé l'application via le Play Store, il est conseillé de la désinstaller et de la réinstaller via le navigateur afin de ne plus voir ce message.
+          </p>
+        </div>
+      </div>
+      <div class="modal-footer justify-content-center">
+        <button id="popup-install-dismiss" class="btn btn-outline-secondary btn-sm" type="button">
+          Fermer
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Contenu principal -->
+
+<!-- pull-to-refresh -->
+<div id="pull-indicator">
+  <i class="fa-solid fa-rotate-right"></i>
+</div>
+
+<!-- Bar supérieure de navigation -->
+<div class="top-bar">
+  <!-- Bouton de retour vers la page précédente -->
+  <div id="back-container-js" class="back-container d-none">
+    <a id="back-link" href="#">
+      <i class="fa-solid fa-angle-left"></i>
+      <span id="back-label">Retour</span>
+    </a>
+  </div>
+
+  <!-- Titre de la page -->
+  <p>Albi</p>
+
+  <!-- Bouton de profil -->
+  <div id="profile-container-js" class="profile-container d-none">
+    <a href="/fr/core/profile/" class="profile-link">
+      <i class="fa-solid fa-circle-user"></i>
+    </a>
+  </div>
+</div>
+
+<!-- Contenu principal de la page -->
+<div id="main-content">
+  <div id="template-container">
+
+    <!-- Menu Voie/Bloc -->
+
+    <div class="menu-bar row">
+      <div class="menu-item col-6 selected" id="voie-tab">Voie</div>
+      <div class="menu-item col-6" id="bloc-tab">Bloc</div>
+    </div>
+
+
+    <!-- Icône map/list -->
+    <span id="guidebook-type-link">
+    <i class="fa-regular fa-map d-none"></i>
+    <i class="fa-solid fa-list-ul"></i>
+</span>
+
+    <!-- SOUS-PAGES (deux types de topo) -->
+
+    <!-- Plan -->
+    <div id="map-guidebook" class="">
+
+      <!-- Map -->
+      <div id="map-pinch-zoom-container" class="w-100 h-100">
+        <div id="map"></div>
+      </div>
+    </div>
+
+    <!-- Liste -->
+    <div id="list-guidebook" class="map-display">
+
+
+
+
+      <!-- En-tête voies -->
+      <div id="voie-head" class="w-100 d-flex table-head">
+        <div class="status-column"></div>
+        <div class="fw-bold py-2 title-column map-display">
+          Propriétés
+        </div>
+        <div class="fw-bold py-2 title-column toggle-column d-none map-display">
+          <span class="sortable-header">Relais</span>
+        </div>
+        <div class="fw-bold py-2 title-column map-display">
+          <span class="sortable-header">Cotation</span>
+        </div>
+        <div class="fw-bold py-2 title-column map-display">
+          Couleur
+        </div>
+      </div>
+
+      <!-- En-tête bloc -->
+      <div id="bloc-head" class="w-100 d-flex table-head d-none">
+        <div style="width: 10%;"></div>
+        <div class="fw-bold py-2 title-column map-display">
+          Propriétés
+        </div>
+        <div class="fw-bold py-2 title-column toggle-column d-none map-display">
+          <span class="sortable-header">Secteur</span>
+        </div>
+        <div class="fw-bold py-2 title-column map-display">
+          <span class="sortable-header">Cotation</span>
+        </div>
+        <div class="fw-bold py-2 title-column map-display">
+          Couleur
+        </div>
+      </div>
+
+      <!-- Wrapper pour les deux tables (Voies et Blocs) -->
+      <div class="scrollable-container">
+        <!-- Tableau des voies -->
+        <div class="voie-table">
+          <table class="table table-striped table-scrollable m-0">
+            <tbody>
+
+            <tr class="selectable-row d-none" data-id="94801">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R3" class="toggle-column d-none map-display">3</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Orange</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97696">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R3" class="toggle-column d-none map-display">3</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Noir</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="94853">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R3" class="toggle-column d-none map-display">3</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Vert</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97944">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R3" class="toggle-column d-none map-display">3</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #D1222B">
+                  7a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Mauve</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="93229">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="R4" class="toggle-column d-none map-display">4</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #FFF000">
+                  3
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rouge</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="93553">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R4" class="toggle-column d-none map-display">4</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #FCB614">
+                  4
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Mauve</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="96668">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R5" class="toggle-column d-none map-display">5</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="94693">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R5" class="toggle-column d-none map-display">5</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Vert</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="95586">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R5" class="toggle-column d-none map-display">5</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Gris</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97697">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R6" class="toggle-column d-none map-display">6</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Jaune</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="94315">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R6" class="toggle-column d-none map-display">6</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Mauve</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="94854">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R6" class="toggle-column d-none map-display">6</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Noir</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="92735">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R6" class="toggle-column d-none map-display">6</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rouge</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="93622">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R7" class="toggle-column d-none map-display">7</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #FCB614">
+                  4
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Vert</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="96549">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R8" class="toggle-column d-none map-display">8</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Jaune</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="94107">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R8" class="toggle-column d-none map-display">8</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Marron</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="94471">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R8" class="toggle-column d-none map-display">8</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rouge</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="95804">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R8" class="toggle-column d-none map-display">8</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #D1222B">
+                  7a+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Noir</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="93768">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R9" class="toggle-column d-none map-display">9</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Vert</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="93767">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R9" class="toggle-column d-none map-display">9</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rose</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="94108">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R9" class="toggle-column d-none map-display">9</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97324">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R10" class="toggle-column d-none map-display">10</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Jaune</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97835">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R10" class="toggle-column d-none map-display">10</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rouge</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="96259">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R11" class="toggle-column d-none map-display">11</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #FFF000">
+                  3
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Mauve</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="94476">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+
+                </div>
+              </td>
+              <td id="R11" class="toggle-column d-none map-display">11</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #FCB614">
+                  4
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Vert</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="94475">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R11" class="toggle-column d-none map-display">11</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Gris</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="94477">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R11" class="toggle-column d-none map-display">11</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="96175">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R12" class="toggle-column d-none map-display">12</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #FFF000">
+                  3
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Marron</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="94106">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R12" class="toggle-column d-none map-display">12</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #FCB614">
+                  4
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Noir</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="93956">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R12" class="toggle-column d-none map-display">12</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rouge</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="96724">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R13" class="toggle-column d-none map-display">13</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Jaune</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="95453">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="R13" class="toggle-column d-none map-display">13</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97053">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="R14" class="toggle-column d-none map-display">14</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rouge</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="98207">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="R14" class="toggle-column d-none map-display">14</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Vert</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="92732">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="R15" class="toggle-column d-none map-display">15</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Gris</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="96967">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="R15" class="toggle-column d-none map-display">15</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97535">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="R16" class="toggle-column d-none map-display">16</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #FCB614">
+                  4
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Vert</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="94643">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="R16" class="toggle-column d-none map-display">16</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Mauve</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="96013">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="R16" class="toggle-column d-none map-display">16</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Jaune</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="95788">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="R17" class="toggle-column d-none map-display">17</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Vert</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="95789">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="R17" class="toggle-column d-none map-display">17</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="96014">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">toit</span>
+
+                </div>
+              </td>
+              <td id="R18" class="toggle-column d-none map-display">18</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Jaune</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97032">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">toit</span>
+
+                </div>
+              </td>
+              <td id="R18" class="toggle-column d-none map-display">18</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #D1222B">
+                  7a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rose</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97052">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">toit</span>
+
+                </div>
+              </td>
+              <td id="R19" class="toggle-column d-none map-display">19</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rouge</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="93554">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">toit</span>
+
+                </div>
+              </td>
+              <td id="R19" class="toggle-column d-none map-display">19</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #D1222B">
+                  7a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="95790">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">toit</span>
+
+                </div>
+              </td>
+              <td id="R20" class="toggle-column d-none map-display">20</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Jaune</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="95587">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">toit</span>
+
+                </div>
+              </td>
+              <td id="R20" class="toggle-column d-none map-display">20</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Mauve</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="98196">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">toit</span>
+
+                </div>
+              </td>
+              <td id="R20" class="toggle-column d-none map-display">20</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #C9C9C9">
+                  8a+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Noir</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="95886">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">toit</span>
+
+                </div>
+              </td>
+              <td id="R21" class="toggle-column d-none map-display">21</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Gris</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="96012">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">toit</span>
+
+                </div>
+              </td>
+              <td id="R21" class="toggle-column d-none map-display">21</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #D1222B">
+                  7b+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Marron</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97080">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">toit</span>
+
+                </div>
+              </td>
+              <td id="R21" class="toggle-column d-none map-display">21</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #D1222B">
+                  7c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Vert</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97834">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">toit</span>
+
+                </div>
+              </td>
+              <td id="R21" class="toggle-column d-none map-display">21</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #C9C9C9">
+                  8a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="94259">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R22" class="toggle-column d-none map-display">22</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Noir</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97079">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dévers</span>
+
+                </div>
+              </td>
+              <td id="R22" class="toggle-column d-none map-display">22</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Jaune</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="94204">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R22" class="toggle-column d-none map-display">22</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Mauve</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="92773">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dévers</span>
+
+                </div>
+              </td>
+              <td id="R22" class="toggle-column d-none map-display">22</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #D1222B">
+                  7a+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rouge</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="98183">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dévers</span>
+
+                </div>
+              </td>
+              <td id="R23" class="toggle-column d-none map-display">23</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Gris</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="98053">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dévers</span>
+
+                </div>
+              </td>
+              <td id="R23" class="toggle-column d-none map-display">23</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #D1222B">
+                  7b+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97327">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dévers</span>
+
+                </div>
+              </td>
+              <td id="R24" class="toggle-column d-none map-display">24</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Orange</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97589">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dévers</span>
+
+                </div>
+              </td>
+              <td id="R24" class="toggle-column d-none map-display">24</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Vert</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97127">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dévers</span>
+
+                </div>
+              </td>
+              <td id="R24" class="toggle-column d-none map-display">24</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #D1222B">
+                  7b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rouge</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97328">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dévers</span>
+
+                </div>
+              </td>
+              <td id="R24" class="toggle-column d-none map-display">24</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #D1222B">
+                  7b+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Mauve</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="98165">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dévers</span>
+
+                </div>
+              </td>
+              <td id="R25" class="toggle-column d-none map-display">25</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #D1222B">
+                  7c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Vert</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="96630">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R26" class="toggle-column d-none map-display">26</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Gris</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="94314">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R26" class="toggle-column d-none map-display">26</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Noir</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="96548">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R26" class="toggle-column d-none map-display">26</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Jaune</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="94313">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R26" class="toggle-column d-none map-display">26</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Mauve</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97588">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R27" class="toggle-column d-none map-display">27</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Orange</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97587">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R27" class="toggle-column d-none map-display">27</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6c+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Vert</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="96550">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R27" class="toggle-column d-none map-display">27</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #D1222B">
+                  7a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rouge</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="98162">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R28" class="toggle-column d-none map-display">28</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Jaune</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="98284">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R28" class="toggle-column d-none map-display">28</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Noir</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="96301">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="R28" class="toggle-column d-none map-display">28</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6c+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97439">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R29" class="toggle-column d-none map-display">29</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Vert</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="96264">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R29" class="toggle-column d-none map-display">29</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Mauve</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97326">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R29" class="toggle-column d-none map-display">29</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rose</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="94252">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R29" class="toggle-column d-none map-display">29</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Gris</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97695">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R30" class="toggle-column d-none map-display">30</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rouge</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="98436">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-sparkles fa-lg" style="color: #FFB514;" title="Nouvelle"></i>
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R30" class="toggle-column d-none map-display">30</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Mauve</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97632">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R31" class="toggle-column d-none map-display">31</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Marron</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="98164">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R31" class="toggle-column d-none map-display">31</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="98052">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R31" class="toggle-column d-none map-display">31</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6c+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Noir</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97325">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R31" class="toggle-column d-none map-display">31</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #D1222B">
+                  7a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rose</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="96810">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R32" class="toggle-column d-none map-display">32</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Noir</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="96920">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R32" class="toggle-column d-none map-display">32</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Mauve</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97841">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R32" class="toggle-column d-none map-display">32</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Gris</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97528">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R32" class="toggle-column d-none map-display">32</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #D1222B">
+                  7c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Jaune</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="96657">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R33" class="toggle-column d-none map-display">33</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Marron</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="96682">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R33" class="toggle-column d-none map-display">33</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97881">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R33" class="toggle-column d-none map-display">33</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #D1222B">
+                  7a+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Vert</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97438">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R33" class="toggle-column d-none map-display">33</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #D1222B">
+                  7a+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rose</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97529">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R34" class="toggle-column d-none map-display">34</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Jaune</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="96260">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R34" class="toggle-column d-none map-display">34</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Noir</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="96249">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R34" class="toggle-column d-none map-display">34</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Mauve</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="98163">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dévers</span>
+
+                </div>
+              </td>
+              <td id="R35" class="toggle-column d-none map-display">35</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Vert</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="98054">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dévers</span>
+
+                </div>
+              </td>
+              <td id="R35" class="toggle-column d-none map-display">35</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display"></td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="94612">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dévers</span>
+
+                </div>
+              </td>
+              <td id="R35" class="toggle-column d-none map-display">35</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6c+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Gris</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="93557">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dévers</span>
+
+                </div>
+              </td>
+              <td id="R35" class="toggle-column d-none map-display">35</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #D1222B">
+                  7b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Marron</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97636">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dévers</span>
+
+                </div>
+              </td>
+              <td id="R36" class="toggle-column d-none map-display">36</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Jaune</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97635">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dévers</span>
+
+                </div>
+              </td>
+              <td id="R36" class="toggle-column d-none map-display">36</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Mauve</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97756">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dévers</span>
+
+                </div>
+              </td>
+              <td id="R36" class="toggle-column d-none map-display">36</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Noir</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="96551">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dévers</span>
+
+                </div>
+              </td>
+              <td id="R36" class="toggle-column d-none map-display">36</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #D1222B">
+                  7a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Orange</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="93558">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R37" class="toggle-column d-none map-display">37</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="95252">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R37" class="toggle-column d-none map-display">37</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Marron</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="94203">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R37" class="toggle-column d-none map-display">37</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rose</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="94208">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R37" class="toggle-column d-none map-display">37</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6c+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Vert</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="98283">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R38" class="toggle-column d-none map-display">38</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Gris</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="96011">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R38" class="toggle-column d-none map-display">38</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rouge</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="94209">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R38" class="toggle-column d-none map-display">38</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Mauve</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="95734">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R38" class="toggle-column d-none map-display">38</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Jaune</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="98288">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R39" class="toggle-column d-none map-display">39</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Vert</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="98289">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R39" class="toggle-column d-none map-display">39</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6c+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="95581">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="R40" class="toggle-column d-none map-display">40</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Jaune</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="98292">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R40" class="toggle-column d-none map-display">40</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rouge</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="95451">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R40" class="toggle-column d-none map-display">40</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Mauve</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="98291">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R40" class="toggle-column d-none map-display">40</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Mauve</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="94798">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="R41" class="toggle-column d-none map-display">41</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rose</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="96547">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="R41" class="toggle-column d-none map-display">41</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Marron</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="95452">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="R41" class="toggle-column d-none map-display">41</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6c+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Vert</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="94800">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="R41" class="toggle-column d-none map-display">41</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #D1222B">
+                  7b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="95135">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="R42" class="toggle-column d-none map-display">42</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rouge</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="94797">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="R42" class="toggle-column d-none map-display">42</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Jaune</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="95067">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="R42" class="toggle-column d-none map-display">42</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Noir</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="94799">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="R42" class="toggle-column d-none map-display">42</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6c+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Mauve</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="94205">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="R43" class="toggle-column d-none map-display">43</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Vert</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="96546">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="R43" class="toggle-column d-none map-display">43</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Gris</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="98290">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="R43" class="toggle-column d-none map-display">43</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Mauve</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="96262">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="R43" class="toggle-column d-none map-display">43</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="96554">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-conti">conti</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="R44" class="toggle-column d-none map-display">44</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #FFF000">
+                  3
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Noir</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="96263">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-resi">rési</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="R44" class="toggle-column d-none map-display">44</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rouge</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="96805">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-bloc">bloc</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="R44" class="toggle-column d-none map-display">44</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Jaune</td>
+            </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Tableau des blocs -->
+        <div class="bloc-table d-none">
+          <table class="table table-striped table-scrollable m-0">
+            <tbody>
+
+            <tr class="selectable-row d-none" data-id="92278">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-classic">classic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="S1" class="toggle-column d-none map-display">1</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #FCB614">
+                  4
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Noir</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97449">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-classic">classic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S1" class="toggle-column d-none map-display">1</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Vert</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="92280">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-technic">technic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S1" class="toggle-column d-none map-display">1</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Mauve</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="92281">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-coordo">coordo</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S1" class="toggle-column d-none map-display">1</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Jaune</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="92279">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-coordo">coordo</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S1" class="toggle-column d-none map-display">1</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #D1222B">
+                  7a+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rouge</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="92336">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-tricky">tricky</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S2" class="toggle-column d-none map-display">2</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="92335">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-classic">classic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S2" class="toggle-column d-none map-display">2</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Noir</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="92338">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-classic">classic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S2" class="toggle-column d-none map-display">2</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="92334">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-coordo">coordo</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S2" class="toggle-column d-none map-display">2</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rouge</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="92337">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-classic">classic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S2" class="toggle-column d-none map-display">2</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Mauve</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97452">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-classic">classic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="S3" class="toggle-column d-none map-display">3</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #FCB614">
+                  4
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Blanc</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97453">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-technic">technic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S3" class="toggle-column d-none map-display">3</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Vert</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97454">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-tricky">tricky</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="S3" class="toggle-column d-none map-display">3</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Orange</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="92339">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-technic">technic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S3" class="toggle-column d-none map-display">3</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97455">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-tricky">tricky</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="S3" class="toggle-column d-none map-display">3</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #D1222B">
+                  7a+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rouge</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97456">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-coordo">coordo</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S3" class="toggle-column d-none map-display">3</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #D1222B">
+                  7b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="92342">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-classic">classic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S4" class="toggle-column d-none map-display">4</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #FFF000">
+                  3
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="92341">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-physic">physic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dévers</span>
+
+                </div>
+              </td>
+              <td id="S4" class="toggle-column d-none map-display">4</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #FCB614">
+                  4
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Noir</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="92343">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-technic">technic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dévers</span>
+
+                </div>
+              </td>
+              <td id="S4" class="toggle-column d-none map-display">4</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97457">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-physic">physic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dévers</span>
+
+                </div>
+              </td>
+              <td id="S4" class="toggle-column d-none map-display">4</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Jaune</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97458">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-physic">physic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dévers</span>
+
+                </div>
+              </td>
+              <td id="S4" class="toggle-column d-none map-display">4</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Blanc</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97459">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-coordo">coordo</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dévers</span>
+
+                </div>
+              </td>
+              <td id="S4" class="toggle-column d-none map-display">4</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #D1222B">
+                  7a+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rouge</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="93584">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-classic">classic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="S5" class="toggle-column d-none map-display">5</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #FCB614">
+                  4
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Mauve</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="93582">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-tricky">tricky</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="S5" class="toggle-column d-none map-display">5</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rouge</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="93577">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-physic">physic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="S5" class="toggle-column d-none map-display">5</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="93583">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-technic">technic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="S5" class="toggle-column d-none map-display">5</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Jaune</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="93575">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-coordo">coordo</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="S5" class="toggle-column d-none map-display">5</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Mauve</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="93579">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-coordo">coordo</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="S5" class="toggle-column d-none map-display">5</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #D1222B">
+                  7a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Noir</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="93823">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-technic">technic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S6" class="toggle-column d-none map-display">6</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="93821">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-classic">classic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S6" class="toggle-column d-none map-display">6</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rouge</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="93822">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-technic">technic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S6" class="toggle-column d-none map-display">6</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="93820">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-physic">physic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S6" class="toggle-column d-none map-display">6</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6c+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Vert</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="93819">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-technic">technic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S6" class="toggle-column d-none map-display">6</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #D1222B">
+                  7a+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Jaune</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="93826">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-classic">classic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S7" class="toggle-column d-none map-display">7</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5a
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="93824">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-coordo">coordo</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S7" class="toggle-column d-none map-display">7</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Jaune</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="93825">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-technic">technic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S7" class="toggle-column d-none map-display">7</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="98332">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-coordo">coordo</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S7" class="toggle-column d-none map-display">7</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Mauve</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="93828">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-coordo">coordo</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S7" class="toggle-column d-none map-display">7</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #D1222B">
+                  7b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Noir</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="91428">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-classic">classic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="S9" class="toggle-column d-none map-display">9</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #FFF000">
+                  3
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Mauve</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="91427">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-classic">classic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="S9" class="toggle-column d-none map-display">9</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #FFF000">
+                  3+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Noir</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="91423">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-classic">classic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S9" class="toggle-column d-none map-display">9</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #FCB614">
+                  4
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Blanc</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="91429">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-classic">classic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="S9" class="toggle-column d-none map-display">9</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #FCB614">
+                  4
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Jaune</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="91425">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-classic">classic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S9" class="toggle-column d-none map-display">9</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #FCB614">
+                  4+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="91430">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-tricky">tricky</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S9" class="toggle-column d-none map-display">9</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Noir</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="91431">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-classic">classic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="S9" class="toggle-column d-none map-display">9</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Blanc</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="91434">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-technic">technic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S9" class="toggle-column d-none map-display">9</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Vert</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="91421">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-physic">physic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S9" class="toggle-column d-none map-display">9</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="91420">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-technic">technic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="S9" class="toggle-column d-none map-display">9</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Noir</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="91426">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-technic">technic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S9" class="toggle-column d-none map-display">9</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Jaune</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="91432">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-technic">technic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="S9" class="toggle-column d-none map-display">9</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6b+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Noir</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="91422">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-classic">classic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S9" class="toggle-column d-none map-display">9</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6c+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Orange</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="91424">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-coordo">coordo</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S9" class="toggle-column d-none map-display">9</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #D1222B">
+                  7a+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Bleu</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97460">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-technic">technic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="S12" class="toggle-column d-none map-display">12</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6a+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Vert</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97461">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-coordo">coordo</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dièdre</span>
+
+                </div>
+              </td>
+              <td id="S12" class="toggle-column d-none map-display">12</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #D1222B">
+                  7a+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rouge</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97463">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-classic">classic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S13" class="toggle-column d-none map-display">13</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5b
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rose</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97464">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-technic">technic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S13" class="toggle-column d-none map-display">13</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #F58220">
+                  5c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Rose</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97462">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-technic">technic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="S13" class="toggle-column d-none map-display">13</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Jaune</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97466">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-tricky">tricky</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">dalle</span>
+
+                </div>
+              </td>
+              <td id="S13" class="toggle-column d-none map-display">13</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #06ADEF">
+                  6c
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Vert</td>
+            </tr>
+
+            <tr class="selectable-row d-none" data-id="97465">
+              <td class="status-column map-display">
+
+                <i class="fa-solid fa-xmark fa-lg" title="Retirer"></i>
+              </td>
+              <td class="map-display">
+                <div class="style-profil-container">
+
+                  <span class="style-profil fst-italic style-physic">physic</span>
+
+
+                  <span class="style-profil fw-bold" style="background-color: #333;">vertical</span>
+
+                </div>
+              </td>
+              <td id="S13" class="toggle-column d-none map-display">13</td>
+              <td class="map-display">
+
+                <div class="circle-cotation" style="border-color: #D1222B">
+                  7a+
+                </div>
+
+              </td>
+              <td class="fst-italic map-display">Noir</td>
+            </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bouton "Ajouter la séance" -->
+    <div id="add-button-container">
+      <button class="btn btn-secondary d-none">Ajouter ma séance</button>
+    </div>
+
+    <!-- Formulaire d'ajout de séance -->
+    <form method="post" action="/fr/core/guidebook/" id="guidebook-form">
+      <input type="hidden" name="csrfmiddlewaretoken" value="x0quN1KfOUPtdEi84TJDc4foNEbpPgCyonHTkEexwxiAXDQryfBt7fUGKOlVx6bE">
+      <input type="hidden" name="routes_order" id="routesOrder">
+      <input type="hidden" name="salle_id" value="4">
+      <input type="hidden" name="bloc" id="bloc-input" value="False">
+      <input type="hidden" name="map_display" id="map-input" value="True">
+    </form>
+
+  </div>
+</div>
+
+<!-- Bar inférieure de navigation -->
+<div class="bottom-bar">
+  <div class="row text-center gx-0">
+    <!-- Lien vers la page d'accueil -->
+    <div class="col pt-2">
+      <a href="/fr/core/home/">
+        <div class="icon-text home-select">
+          <i class="fa-solid fa-home"></i>
+          <span>Accueil</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Lien vers la section "Contests" -->
+    <div class="col pt-2">
+      <a href="/fr/contest/">
+        <div class="icon-text contests-select">
+          <i class="fa-solid fa-swords"></i>
+          <span>Contests</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Bouton pour ajouter une nouvelle séance -->
+    <div class="col">
+      <a href="/fr/core/list/" class="add-button">
+        <i class="fa-solid fa-circle-plus"></i>
+        <i class="fa-light fa-circle-plus"></i>
+      </a>
+    </div>
+
+    <!-- Lien vers les projets -->
+    <div class="col pt-2">
+      <a href="/fr/core/projects/">
+        <div class="icon-text projet-select">
+          <i class="fa-solid fa-list-check"></i>
+          <span>Projets</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Lien vers les statistiques de l'utilisateur -->
+    <div class="col pt-2">
+      <a href="/fr/core/graph/">
+        <div class="icon-text stats-select">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Stats</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+
+<!-- Scripts additionnels -->
+
+
+<script src="/static/core/js/guidebook/map/PinchZoom.e3601d8c16fa.js"></script>
+<script src="/static/core/js/guidebook/map/fetchSvg.ba2584774125.js"></script>
+<script src="/static/core/js/guidebook/map/hideEmptyRelais.938c5450ca7f.js"></script>
+<script src="/static/core/js/guidebook/map/relaisLogic.49c1d022b29f.js"></script>
+<script src="/static/core/js/guidebook/list/restoreScrollPosition.868d861e84ed.js"></script>
+<script src="/static/core/js/guidebook/utils/updateRows.df2844950414.js"></script>
+<script src="/static/core/js/guidebook/utils/resetAllCircles.ed564360c774.js"></script>
+<script src="/static/core/js/guidebook/utils/circleDisciplineToggler.212c7f5debf4.js"></script>
+
+<script type="module">
+  import { manageSessionStorage } from "/static/core/js/guidebook/main/manageSessionStorage.23c88e12e080.js";
+  import { initVoiesSelection } from "/static/core/js/guidebook/main/routeSelection.70818a81ac86.js";
+  import { toggleGuidebookType } from "/static/core/js/guidebook/main/toggleGuidebookType.8b6e6a38b915.js";
+  import { initializeTabSwitcher } from "/static/core/js/guidebook/main/tabSwitcher.cf8a80766eb0.js";
+  import { initializeScrollPositionManager } from "/static/core/js/guidebook/list/scrollPosition.6b8c7485d0ec.js";
+  import { initializeSorting } from "/static/core/js/guidebook/list/sortGuidebookTable.72329b122ce2.js";
+  import PinchZoom from "/static/base/js/pinchzoom/pinch-zoom-2.3.5.min.5d843640615b.js"; // Exporter via "export default"
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    // PinchZoom
+    window.PinchZoom = PinchZoom;
+
+    // Main
+    manageSessionStorage();
+    initVoiesSelection();
+    toggleGuidebookType();  // JS Map
+
+    // List
+    initializeScrollPositionManager();
+    initializeSorting();
+
+    // Appelle des fonctions accessibles globalement
+    initializeTabSwitcher();
+  });
+</script>
+
+</body>
+</html>

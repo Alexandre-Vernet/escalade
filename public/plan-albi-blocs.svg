@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 752 852" role="img" aria-label="Plan de la salle d'escalade d'Albi, secteurs de blocs">
+  <rect x="18.5" y="16" width="715.5" height="799" fill="#cbcbcb"/>
+  <path d="M82.5 33L174 31L296 62L546.5 50.5L708.5 139L690 207.5L705 275L679 324L717 406L717 527.8L734 527.8L734 815L605.4 815L605.4 793.2L37.6 793.2L37.6 527.8L156 527.8L154.5 444L57 356V187.5L67.5 182L35.5 102Z" fill="#fff"/>
+  <path d="M417.5 242.5L411 333.5L415 416L452.5 479L454 520H541V196.5H436Z" fill="#cbcbcb"/>
+  <path d="M365.5 159.5L397.5 168.5H541V196.5H436L417.5 242.5H373L372.5 195Z" fill="#cbcbcb"/>
+  <path d="M370.221 786.66H556.201" stroke="#cbcbcb" stroke-width="4" fill="none"/>
+
+  <g fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M35.5 102L82.5 33L174 31L296 62L546.5 50.5L708.5 139L690 207.5L705 275L679 324L717 406L717 527.8L734 527.8M156 527.8L154.5 444L57 356V187.5L67.5 182L35.5 102"/>
+    <path d="M436 196.5H541V527.8M417.5 242.5L411 333.5L415 416L452.5 479L454 527.8"/>
+    <rect x="541" y="417.5" width="65.5" height="110.3"/>
+    <path stroke-width="1" d="M541 435H606.5M541 442.7H606.5M541 450.4H606.5M541 458.1H606.5M541 465.8H606.5M541 473.5H606.5M541 481.2H606.5M541 488.9H606.5M541 496.6H606.5M541 504.3H606.5M541 512H606.5M541 519.7H606.5M541 527.4H606.5M574 435V527.8"/>
+    <rect x="37.6" y="527.8" width="681.1" height="265.4" stroke-width="2.5"/>
+    <rect x="118.6" y="666.8" width="33.9" height="57.2" stroke-width="1"/>
+    <path stroke-width="1" d="M118.6 672.8H152.5M118.6 678.8H152.5M118.6 684.8H152.5M118.6 690.8H152.5M118.6 696.8H152.5M118.6 702.8H152.5M118.6 708.8H152.5M118.6 714.8H152.5M118.6 720.8H152.5"/>
+  </g>
+
+  <g fill="none" stroke="#555" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M75.9 527.8L75.9 724L37.6 724"/>
+    <path d="M75.9 601.4L91.3 594.3L91.3 534.3L216 534.3L216 620.4L233.5 621.5L233.5 544.1L374.6 544.1L375.7 559.4L387.7 559.4L387.7 522.3L452.3 522.3"/>
+    <path d="M322.6 621.5L378.4 597L504.2 605.2L522.3 659.7L456.6 712L407.4 724L342.9 690.7L322.6 621.5"/>
+    <path d="M714.8 589.4L651.9 589.4L697.3 691.3L697.3 743.1L671.1 752.3L556.2 787.8"/>
+    <path d="M214.3 793.2L214.3 740.3L225.3 740.3L228 757.8L300.2 767L337.4 771.4L370.2 786.7"/>
+    <path d="M718.7 721.3L734 721.3"/>
+  </g>
+
+  <g fill="none" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="2 3" stroke-linecap="round">
+    <path d="M541 196.5V168.5H397.5L365.5 159.5L372.5 195L373 242.5H417.5L436 196.5"/>
+  </g>
+
+  <rect x="18.5" y="16" width="715.5" height="799" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+
+  <g fill="none" stroke="#1a1a1a" stroke-width="2.5">
+    <path d="M18.5 346H5M18.5 374H5"/>
+    <path d="M228 815V830M254 815V830"/>
+    <path d="M625 815V830H704V815"/>
+  </g>
+  <g fill="#e0632a" font-family="sans-serif" font-size="7" text-anchor="middle">
+    <text transform="translate(11 360) rotate(-90)">EXIT</text>
+    <text x="241" y="826">EXIT</text>
+  </g>
+
+  <g fill="none" stroke="#e0632a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M652 842L665 832L678 842M652 849L665 839L678 849"/>
+    <g transform="translate(471 157)">
+      <path d="M-9 0H9M-9 -5V5M-5 -7V7M5 -7V7M9 -5V5"/>
+    </g>
+    <g transform="translate(394 375.5)">
+      <path d="M-9 0H9M-9 -5V5M-5 -7V7M5 -7V7M9 -5V5"/>
+    </g>
+  </g>
+</svg>

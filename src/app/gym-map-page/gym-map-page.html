@@ -1,13 +1,26 @@
 <section class="page">
   <h1>Plan de la salle</h1>
-  <p class="hint">Touche un relais pour voir ses voies.</p>
+  <div class="disciplines" role="group" aria-label="Voies ou blocs">
+    @for (tab of tabs(); track tab.value) {
+      <button
+        type="button"
+        [class.selected]="tab.selected"
+        [attr.aria-pressed]="tab.selected"
+        (click)="selectDiscipline(tab.value)"
+      >
+        {{ tab.label }}
+      </button>
+    }
+  </div>
+
+  <p class="hint">{{ hint() }}</p>
 
   <div class="card plan-card">
     <button type="button" class="ghost zoom" (click)="toggleZoom()">{{ zoomLabel() }}</button>
 
     <div class="plan-scroll">
       <div class="plan" [style.width.%]="planWidthPercent()">
-        <img class="floor" src="plan-albi.svg" alt="Plan de la salle d'escalade d'Albi" />
+        <img class="floor" [src]="planUrl()" [alt]="planAlt()" />
 
         @for (pin of pins(); track pin.sector.id) {
           <button
