@@ -1,7 +1,9 @@
 import { ClimbRoute, Sector } from './route.model';
+import { relaisHeightM } from './wall-height';
 
 // Relais (voies) et secteurs (blocs) de la salle d'Albi, repris de l'application de la
-// salle. Les hauteurs ne figurent pas dans cette source : `heightM` reste à renseigner.
+// salle. Cette source ne donne pas les hauteurs : celles des voies viennent de
+// `relaisHeightM()` ; celles des blocs ne sont pas connues (`heightM` absent).
 export const SECTORS: Sector[] = [
   { id: 'R3', discipline: 'voie', number: 3, name: 'Relais 3', x: 51.7, y: 72.8 },
   { id: 'R4', discipline: 'voie', number: 4, name: 'Relais 4', x: 47.5, y: 78 },
@@ -57,7 +59,7 @@ export const SECTORS: Sector[] = [
   { id: 'S13', discipline: 'bloc', number: 13, name: 'Secteur 13', x: 49.6, y: 28.5 },
 ];
 
-export const ROUTES: ClimbRoute[] = [
+const ROUTES_WITHOUT_HEIGHT: ClimbRoute[] = [
   { id: '94801', sectorId: 'R3', grade: '6a', color: 'orange', style: 'bloc', profile: 'dièdre' },
   { id: '97696', sectorId: 'R3', grade: '6b', color: 'noir', style: 'bloc', profile: 'dièdre' },
   { id: '94853', sectorId: 'R3', grade: '6c', color: 'vert', style: 'bloc', profile: 'dièdre' },
@@ -1166,3 +1168,15 @@ export const ROUTES: ClimbRoute[] = [
     profile: 'vertical',
   },
 ];
+
+const sectorsById = new Map(SECTORS.map((sector) => [sector.id, sector]));
+
+export const ROUTES: ClimbRoute[] = ROUTES_WITHOUT_HEIGHT.map((route) => {
+  const sector = sectorsById.get(route.sectorId);
+
+  if (sector?.discipline !== 'voie') {
+    return route;
+  }
+
+  return { ...route, heightM: relaisHeightM(sector.number) };
+});

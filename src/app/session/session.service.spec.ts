@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { ROUTES } from '../climbing/gym-data';
 import { ClimbRoute } from '../climbing/route.model';
 import { NewSessionEntry } from './session.model';
 import { SESSION_STORAGE_KEY, SessionService } from './session.service';
@@ -31,6 +32,17 @@ describe('SessionService', () => {
     expect(service.todayEntries().length).toBe(2);
     expect(service.todayMeters()).toBe(SHORT_ROUTE.heightM! + LONG_ROUTE.heightM!);
     expect(service.todayToppedCount()).toBe(1);
+  });
+
+  it('cumule les vraies hauteurs des voies de la salle', () => {
+    const service = createService();
+    const lowWallRoute = ROUTES.find((route) => route.sectorId === 'R3')!;
+    const highWallRoute = ROUTES.find((route) => route.sectorId === 'R18')!;
+
+    service.add(lowWallRoute, DETAILS);
+    service.add(highWallRoute, DETAILS);
+
+    expect(service.todayMeters()).toBe(10 + 15);
   });
 
   it('compte 0 m pour une voie dont la hauteur est inconnue', () => {

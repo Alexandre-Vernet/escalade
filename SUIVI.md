@@ -10,7 +10,8 @@ Dernière mise à jour : 25/12/2026.
 - **Liste** de toutes les voies / de tous les blocs (page `/liste`) : **faite**, à valider par
   l'utilisateur.
 - Détail d'une voie ou d'un bloc et ajout à la séance du jour : **fait**.
-- Page « Séance » : **fonctionne**, mais les mètres grimpés valent 0 (hauteurs inconnues).
+- Page « Séance » : **fonctionne** ; les mètres grimpés comptent les voies (10 m ou 15 m),
+  pas les blocs (hauteur inconnue, 0 m).
 - Statistiques et évolution : **à faire**.
 - Tests : 64 passent. Build de production : OK.
 - Git : tout est commité, y compris les captures (`bloc.jpg`, `voie.jpg`) et `carte.html`.
@@ -82,6 +83,14 @@ Ces fichiers venaient d'un autre projet (« la-liste-a-mamie ») et n'étaient p
 - Vérifié : tests, build, et capture de la page comparée à la capture fournie (mêmes voies
   aux relais 3, 5 et 6).
 
+### 25/12/2026 — hauteurs des voies
+
+- **Fait** : 10 m pour les relais 3 à 17, 43 et 44 ; 15 m pour tous les autres (donnée de
+  l'utilisateur). La règle est dans `wall-height.ts`, appliquée aux voies dans `gym-data.ts`.
+- Visible dans le détail d'une voie (« 10 m » / « 15 m ») et dans le total « m grimpés » de
+  la page Séance.
+- Les blocs restent sans hauteur (« non renseigné »).
+
 ## Remarques
 
 ### Page Liste
@@ -143,11 +152,12 @@ données extraites de `carte.html`.
 
 ### Données manquantes ou incertaines
 
-- **Hauteurs inconnues** : `carte.html` n'en contient pas. Une montée ajoutée compte 0 m,
-  donc le résumé « m grimpés » et la future stat des mètres cumulés sont faussés tant
-  qu'on n'a pas les hauteurs.
-- **Hauteur des blocs** : inconnue elle aussi. Faut-il compter des mètres pour un bloc ?
-  Aujourd'hui, un bloc ajouté vaut 0 m.
+- **Hauteurs des voies** : `carte.html` n'en contient pas ; elles viennent de l'utilisateur,
+  par relais (10 m pour les relais 3 à 17, 43 et 44 ; 15 m pour les autres), pas voie par
+  voie. Une voie plus courte ou plus longue que son relais serait fausse.
+- **Montées déjà enregistrées** : la hauteur est copiée à l'ajout ; les montées ajoutées avant
+  cette mise à jour gardent 0 m.
+- **Hauteur des blocs** : inconnue. Un bloc ajouté vaut 0 m.
 - **Anciens relais** : les ids des secteurs ont changé (`3` devient `R3`) ; sans effet sur
   les montées enregistrées, qui ne retiennent que l'id de la voie.
 - **Précision du plan** : le SVG est tracé à l'œil sur une capture, donc approximatif
@@ -191,8 +201,11 @@ données extraites de `carte.html`.
 
 À trancher plus tard (l'utilisateur a noté ces questions) :
 
-1. **Hauteurs** : as-tu les hauteurs des voies (par mur, par relais ou voie par voie) ?
-2. **Mètres des blocs** : les blocs doivent-ils compter dans les mètres grimpés ?
+1. **Mètres des blocs** : les blocs doivent-ils compter dans les mètres grimpés (et avec
+   quelle hauteur) ?
+2. **Mètres et enchaînement** : aujourd'hui une montée compte sa hauteur entière même si la
+   voie n'est pas enchaînée (essai raté). Faut-il ne compter que les voies enchaînées, ou
+   compter la moitié ?
 3. **Style « bloc »** : comment afficher le style « bloc » des 30 voies de l'onglet Voie ?
 4. **Pastilles sur mobile** : elles se chevauchent à 100 % (28 paires). Les réduire, ouvrir le
    plan zoomé par défaut sur mobile, ou autre ?
@@ -204,7 +217,6 @@ données extraites de `carte.html`.
 
 ## Prochaines étapes possibles
 
-- Renseigner les hauteurs pour que les mètres grimpés soient justes.
 - Page de statistiques et d'évolution (mètres cumulés, cotations enchaînées, ressenti).
 - Sur le plan, marquer les relais déjà grimpés aujourd'hui.
 - Filtrer les voies par cotation, couleur ou profil.

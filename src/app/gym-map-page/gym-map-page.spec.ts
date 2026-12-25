@@ -53,11 +53,12 @@ describe('GymMapPage', () => {
     expect(detail.textContent).toContain('dièdre');
   });
 
-  it('indique « non renseigné » quand la salle ne donne pas la hauteur', () => {
+  it('affiche la hauteur de la voie : 10 m pour les relais bas, 15 m pour les hauts', () => {
     click('button[aria-label^="Relais 3 "]');
+    expect(element.querySelector('app-route-detail .facts')?.textContent).toContain('10 m');
 
-    const facts = element.querySelector('app-route-detail .facts')!;
-    expect(facts.textContent).toContain('non renseigné');
+    click('button[aria-label^="Relais 18 "]');
+    expect(element.querySelector('app-route-detail .facts')?.textContent).toContain('15 m');
   });
 
   it('garde une pastille et un libellé pour une voie sans couleur', () => {
@@ -150,6 +151,14 @@ describe('GymMapPage', () => {
 
       expect(element.querySelector('img.floor')?.getAttribute('src')).toBe('plan-albi.svg');
       expect(element.querySelector('.routes')).toBeNull();
+    });
+
+    it('indique « non renseigné » pour la hauteur d’un bloc, que la salle ne donne pas', () => {
+      showBlocs();
+      click('button[aria-label^="Secteur 7 "]');
+
+      const facts = element.querySelector('app-route-detail .facts')!;
+      expect(facts.textContent).toContain('non renseigné');
     });
 
     it('ajoute un bloc à la séance du jour', () => {

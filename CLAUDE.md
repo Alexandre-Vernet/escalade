@@ -13,7 +13,7 @@ l'instant) pour suivre ses séances en salle d'escalade :
 2. une **liste** de toutes les voies (ou de tous les blocs), sans passer par le plan, triable
    par relais/secteur ou par cotation, inspirée de l'application de la salle ;
 3. le **détail d'une voie ou d'un bloc** au clic (cotation, niveau, couleur des prises,
-   style, profil, hauteur quand elle sera connue) ;
+   style, profil, hauteur pour les voies) ;
 4. l'**ajout à la séance du jour** avec cases à cocher (enchaînée, flash) et curseurs
    de ressenti de 1 à 5 (ça tire sur les bras, longueur, prises galères) ;
 5. à venir : **statistiques et évolution** (dont les mètres grimpés cumulés).
@@ -30,9 +30,12 @@ de l'application officielle de la salle :
 Les ids de secteur sont préfixés par leur discipline : `R3` (relais 3), `S7` (secteur de
 blocs 7). Les secteurs de blocs n'ont pas de numéros 8, 10 et 11 (absents de la source).
 
-Limites de cette source : les voies et blocs n'ont ni nom, ni hauteur, ni types de prises
-(`heightM` est donc absent : 0 m dans les mètres grimpés tant qu'il n'est pas renseigné),
-une voie n'a pas de couleur et une autre pas de style/profil, et le relais 25 n'apparaît
+Hauteurs (renseignées par l'utilisateur, absentes de la source) : les voies des relais 3 à 17,
+43 et 44 font **10 m**, toutes les autres **15 m** (`wall-height.ts`, appliqué dans
+`gym-data.ts`). Les **blocs n'ont pas de hauteur** (`heightM` absent) et comptent 0 m dans
+les mètres grimpés.
+
+Autres limites de cette source : les voies et blocs n'ont ni nom, ni types de prises, une voie n'a pas de couleur et une autre pas de style/profil, et le relais 25 n'apparaît
 pas sur la capture (sa position, entre 24 et 26, a été confirmée par l'utilisateur). Sur le
 plan des blocs, les numéros des secteurs 1 à 7, 9 et 12 ont été relevés sur une capture nette
 fournie par l'utilisateur ; l'emplacement du 13 (dans la grande salle, hors de cette
@@ -53,6 +56,7 @@ le mettre à jour à chaque étape significative.
     `HoldColor`, `RouteStyle`, `RouteProfile`.
   - `gym-data.ts` — relais, secteurs de blocs, voies et blocs de la salle d'Albi. Un relais
     a 1 à 4 voies, un secteur de blocs 1 à 14 : vérifié par `gym-data.spec.ts`.
+  - `wall-height.ts` — `relaisHeightM()` : hauteur d'une voie selon son relais (10 m ou 15 m).
   - `grade-colors.ts` — couleur du cercle de cotation par dizaine (3 jaune … 7 rouge, 8 gris),
     reprise de l'application de la salle.
   - `route-sort.ts` — `compareRoutes()` : tri des voies par secteur ou par cotation (l'autre
