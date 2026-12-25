@@ -6,6 +6,7 @@ import { FEELING_CRITERIA } from '../session/feeling-criteria';
 import { MAX_FEELING } from '../session/session-storage';
 import { SessionEntry } from '../session/session.model';
 import { SessionService } from '../session/session.service';
+import { plural } from '../shared/plural';
 
 const UNDO_DURATION_MS = 5000;
 
@@ -15,10 +16,6 @@ interface EntryRow {
   colorHex: string;
   status: string;
   feelings: string[];
-}
-
-function plural(count: number, singular: string, pluralForm: string): string {
-  return `${count} ${count > 1 ? pluralForm : singular}`;
 }
 
 @Component({

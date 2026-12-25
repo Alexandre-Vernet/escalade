@@ -1,0 +1,12 @@
+<div class="disciplines" role="group" aria-label="Voies ou blocs">
+  @for (tab of tabs(); track tab.value) {
+    <button
+      type="button"
+      [class.selected]="tab.selected"
+      [attr.aria-pressed]="tab.selected"
+      (click)="select(tab.value)"
+    >
+      {{ tab.label }}
+    </button>
+  }
+</div>

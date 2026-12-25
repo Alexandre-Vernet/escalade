@@ -1,19 +1,19 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { holdColorHex } from '../climbing/hold-colors';
-import { routeLabel } from '../climbing/route-label';
+import { addedToSessionMessage, routeLabel } from '../climbing/route-label';
 import { RouteService } from '../climbing/route.service';
 import { ClimbRoute, Discipline, Sector } from '../climbing/route.model';
+import { ConfirmationService } from '../confirmation/confirmation.service';
+import { DisciplineSwitch } from '../discipline-switch/discipline-switch';
 import { RouteDetail } from '../route-detail/route-detail';
 import { NewSessionEntry } from '../session/session.model';
 import { SessionService } from '../session/session.service';
+import { plural } from '../shared/plural';
 
-const CONFIRMATION_DURATION_MS = 2500;
 const NORMAL_ZOOM_PERCENT = 100;
 const ZOOMED_PERCENT = 220;
 
 interface DisciplineConfig {
-  value: Discipline;
-  label: string;
   planUrl: string;
   planAlt: string;
   hint: string;
@@ -21,32 +21,22 @@ interface DisciplineConfig {
   pluralForm: string;
 }
 
-interface DisciplineTab {
-  value: Discipline;
-  label: string;
-  selected: boolean;
-}
-
-const DISCIPLINES: DisciplineConfig[] = [
-  {
-    value: 'voie',
-    label: 'Voie',
+const DISCIPLINE_CONFIGS: Record<Discipline, DisciplineConfig> = {
+  voie: {
     planUrl: 'plan-albi.svg',
     planAlt: "Plan de la salle d'escalade d'Albi, relais des voies",
     hint: 'Touche un relais pour voir ses voies.',
     singular: 'voie',
     pluralForm: 'voies',
   },
-  {
-    value: 'bloc',
-    label: 'Bloc',
+  bloc: {
     planUrl: 'plan-albi-blocs.svg',
     planAlt: "Plan de la salle d'escalade d'Albi, secteurs de blocs",
     hint: 'Touche un secteur pour voir ses blocs.',
     singular: 'bloc',
     pluralForm: 'blocs',
   },
-];
+};
 
 interface SectorPin {
   sector: Sector;
@@ -62,27 +52,23 @@ interface RouteRow {
   selected: boolean;
 }
 
-function plural(count: number, singular: string, pluralForm: string): string {
-  return `${count} ${count > 1 ? pluralForm : singular}`;
-}
-
 @Component({
   selector: 'app-gym-map-page',
-  imports: [RouteDetail],
+  imports: [DisciplineSwitch, RouteDetail],
   templateUrl: './gym-map-page.html',
   styleUrl: './gym-map-page.scss',
 })
 export class GymMapPage {
   private readonly routeService = inject(RouteService);
   private readonly sessionService = inject(SessionService);
+  private readonly confirmationService = inject(ConfirmationService);
 
   private readonly selectedSectorId = signal<string | null>(null);
   private readonly selectedRouteId = signal<string | null>(null);
   private readonly zoomed = signal(false);
-  private readonly discipline = signal<Discipline>('voie');
-  private confirmationTimer: ReturnType<typeof setTimeout> | undefined;
 
-  protected readonly confirmation = signal<string | null>(null);
+  protected readonly discipline = signal<Discipline>('voie');
+  protected readonly confirmation = this.confirmationService.message;
 
   protected readonly planWidthPercent = computed(() =>
     this.zoomed() ? ZOOMED_PERCENT : NORMAL_ZOOM_PERCENT,
@@ -92,17 +78,7 @@ export class GymMapPage {
     this.zoomed() ? 'Réduire le plan' : 'Agrandir le plan',
   );
 
-  private readonly config = computed(() =>
-    DISCIPLINES.find((candidate) => candidate.value === this.discipline())!,
-  );
-
-  protected readonly tabs = computed<DisciplineTab[]>(() =>
-    DISCIPLINES.map((candidate) => ({
-      value: candidate.value,
-      label: candidate.label,
-      selected: candidate.value === this.discipline(),
-    })),
-  );
+  private readonly config = computed(() => DISCIPLINE_CONFIGS[this.discipline()]);
 
   protected readonly planUrl = computed(() => this.config().planUrl);
   protected readonly planAlt = computed(() => this.config().planAlt);
@@ -173,15 +149,6 @@ export class GymMapPage {
 
   protected addToSession(route: ClimbRoute, details: NewSessionEntry): void {
     this.sessionService.add(route, details);
-    this.showConfirmation(`Ajouté à ta séance : ${routeLabel(route)} (${route.grade})`);
-  }
-
-  private showConfirmation(message: string): void {
-    clearTimeout(this.confirmationTimer);
-    this.confirmation.set(message);
-    this.confirmationTimer = setTimeout(
-      () => this.confirmation.set(null),
-      CONFIRMATION_DURATION_MS,
-    );
+    this.confirmationService.show(addedToSessionMessage(route));
   }
 }

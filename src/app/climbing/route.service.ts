@@ -16,6 +16,12 @@ export class RouteService {
     return this.sectors().filter((sector) => sector.discipline === discipline);
   }
 
+  routesOfDiscipline(discipline: Discipline): ClimbRoute[] {
+    const sectorIds = new Set(this.sectorsOf(discipline).map((sector) => sector.id));
+
+    return this.routes().filter((route) => sectorIds.has(route.sectorId));
+  }
+
   routesOfSector(sectorId: string): ClimbRoute[] {
     return this.routes()
       .filter((route) => route.sectorId === sectorId)

@@ -1,17 +1,6 @@
 <section class="page">
   <h1>Plan de la salle</h1>
-  <div class="disciplines" role="group" aria-label="Voies ou blocs">
-    @for (tab of tabs(); track tab.value) {
-      <button
-        type="button"
-        [class.selected]="tab.selected"
-        [attr.aria-pressed]="tab.selected"
-        (click)="selectDiscipline(tab.value)"
-      >
-        {{ tab.label }}
-      </button>
-    }
-  </div>
+  <app-discipline-switch [value]="discipline()" (changed)="selectDiscipline($event)" />
 
   <p class="hint">{{ hint() }}</p>
 

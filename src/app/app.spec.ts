@@ -12,6 +12,7 @@ describe('App', () => {
     const nav = (fixture.nativeElement as HTMLElement).querySelector('nav');
 
     expect(nav?.textContent).toContain('Plan');
+    expect(nav?.textContent).toContain('Liste');
     expect(nav?.textContent).toContain('Séance');
   });
 });

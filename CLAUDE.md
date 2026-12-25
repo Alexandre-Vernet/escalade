@@ -10,11 +10,13 @@ l'instant) pour suivre ses séances en salle d'escalade :
 1. un **plan interactif** de la salle d'Albi, avec une bascule **Voie / Bloc** : sur le
    plan des voies, chaque point numéroté (relais, 3 à 44) regroupe 1 à 4 voies ; sur le
    plan des blocs, chaque point (secteur S1–S7, S9, S12, S13) regroupe 2 à 14 blocs ;
-2. le **détail d'une voie ou d'un bloc** au clic (cotation, niveau, couleur des prises,
+2. une **liste** de toutes les voies (ou de tous les blocs), sans passer par le plan, triable
+   par relais/secteur ou par cotation, inspirée de l'application de la salle ;
+3. le **détail d'une voie ou d'un bloc** au clic (cotation, niveau, couleur des prises,
    style, profil, hauteur quand elle sera connue) ;
-3. l'**ajout à la séance du jour** avec cases à cocher (enchaînée, flash) et curseurs
+4. l'**ajout à la séance du jour** avec cases à cocher (enchaînée, flash) et curseurs
    de ressenti de 1 à 5 (ça tire sur les bras, longueur, prises galères) ;
-4. à venir : **statistiques et évolution** (dont les mètres grimpés cumulés).
+5. à venir : **statistiques et évolution** (dont les mètres grimpés cumulés).
 
 L'application ne sert que pour **une seule salle : celle d'Albi**. Ses données viennent
 de l'application officielle de la salle :
@@ -51,6 +53,10 @@ le mettre à jour à chaque étape significative.
     `HoldColor`, `RouteStyle`, `RouteProfile`.
   - `gym-data.ts` — relais, secteurs de blocs, voies et blocs de la salle d'Albi. Un relais
     a 1 à 4 voies, un secteur de blocs 1 à 14 : vérifié par `gym-data.spec.ts`.
+  - `grade-colors.ts` — couleur du cercle de cotation par dizaine (3 jaune … 7 rouge, 8 gris),
+    reprise de l'application de la salle.
+  - `route-sort.ts` — `compareRoutes()` : tri des voies par secteur ou par cotation (l'autre
+    critère départage).
   - `grade.ts` — fonctions pures sur la cotation française (« 3 », « 4 » et « 4+ » sans
     lettre comptent comme « 3a », « 4a » et « 4a+ ») : `gradeRank` (tri), `compareGrades`,
     `gradeLevel` (débutant → expert).
@@ -58,7 +64,7 @@ le mettre à jour à chaque étape significative.
     couleur est inconnue).
   - `route-label.ts` — `routeLabel()` : libellé d'une voie sans nom (« Orange · dièdre »).
   - `route.service.ts` — `RouteService` : accès aux secteurs (`sectorsOf(discipline)`) et
-    aux voies/blocs (ceux d'un secteur triés par cotation).
+    aux voies/blocs (`routesOfDiscipline`, ou ceux d'un secteur triés par cotation).
 - `src/app/session/` — domaine « séance » :
   - `session.model.ts` — `SessionEntry` (une montée), `Feeling` (ressenti 1–5).
     La cotation et la hauteur sont **copiées** dans l'entrée au moment de l'ajout :
@@ -71,10 +77,19 @@ le mettre à jour à chaque étape significative.
     l'ajouter ici, dans `Feeling` et dans `parseFeeling`.
   - `session.service.ts` — `SessionService` : montées (signal persisté), séance du
     jour, mètres grimpés, ajout/retrait/restauration.
+- `src/app/shared/` — `plural()`, pluriel français partagé.
+- `src/app/confirmation/` — `ConfirmationService` : message éphémère (toast) affiché par la
+  page qui l'a demandé.
+- `src/app/discipline-switch/` — bascule Voie / Bloc (`input` `value`, `output` `changed`),
+  partagée par les pages Plan et Liste.
 - `src/app/gym-map-page/` — page « Plan » (route `/`) : bascule Voie / Bloc (changer de
   plan efface la sélection), plan (`<img>` du SVG de la discipline + un bouton numéroté par
   secteur, positionné en %), bouton de zoom (le plan défile dans sa carte), liste des
   voies ou blocs du secteur choisi, détail.
+- `src/app/route-list-page/` — page « Liste » (route `/liste`) : toutes les voies ou tous les
+  blocs (propriétés, relais/secteur, cotation, couleur), tri par relais/secteur ou par
+  cotation (second clic = ordre inverse), clic sur une ligne = détail et ajout à la séance
+  dépliés sous la ligne.
 - `src/app/route-detail/` — détail d'une voie + formulaire d'ajout à la séance
   (`input` `route`, `output` `added`). Le formulaire se réinitialise quand la voie
   change (`linkedSignal`).

@@ -16,6 +16,7 @@ interface NavLink {
 export class BottomNav {
   protected readonly links: NavLink[] = [
     { path: '/', label: 'Plan', icon: '🗺️' },
+    { path: '/liste', label: 'Liste', icon: '📋' },
     { path: '/seance', label: 'Séance', icon: '🧗' },
   ];
 }

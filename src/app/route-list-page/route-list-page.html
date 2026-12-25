@@ -1,0 +1,57 @@
+<section class="page">
+  <h1>{{ title() }}</h1>
+
+  <app-discipline-switch [value]="discipline()" (changed)="selectDiscipline($event)" />
+
+  <p class="hint">{{ count() }} · touche une ligne pour la détailler et l'ajouter à ta séance.</p>
+
+  <div class="list">
+    <div class="columns head">
+      <span>Propriétés</span>
+      <button type="button" [attr.aria-sort]="sectorHeader().ariaSort" (click)="sortBy('sector')">
+        {{ sectorHeader().text }}
+      </button>
+      <button type="button" [attr.aria-sort]="gradeHeader().ariaSort" (click)="sortBy('grade')">
+        {{ gradeHeader().text }}
+      </button>
+      <span>Couleur</span>
+    </div>
+
+    <ul>
+      @for (row of rows(); track row.route.id) {
+        <li [class.selected]="row.selected">
+          <button
+            type="button"
+            class="columns row"
+            [attr.aria-expanded]="row.selected"
+            [attr.aria-label]="row.accessibleName"
+            (click)="toggleRoute(row.route.id)"
+          >
+            <span class="tags">
+              @if (row.style) {
+                <span class="tag style">{{ row.style }}</span>
+              }
+              @if (row.profile) {
+                <span class="tag profile">{{ row.profile }}</span>
+              }
+            </span>
+            <span class="sector">{{ row.sectorNumber }}</span>
+            <span class="grade" [style.border-color]="row.gradeColorHex">{{ row.grade }}</span>
+            <span class="color">
+              <span class="dot" [style.background]="row.colorHex"></span>
+              {{ row.colorName }}
+            </span>
+          </button>
+
+          @if (row.selected) {
+            <app-route-detail [route]="row.route" (added)="addToSession(row.route, $event)" />
+          }
+        </li>
+      }
+    </ul>
+  </div>
+
+  @if (confirmation(); as message) {
+    <p class="toast" role="status">{{ message }}</p>
+  }
+</section>

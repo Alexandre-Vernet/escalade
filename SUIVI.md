@@ -7,12 +7,13 @@ Dernière mise à jour : 25/12/2026.
 
 - Plan interactif de la salle d'Albi : **fait** pour les voies (42 relais, 131 voies) et
   les blocs (10 secteurs, 59 blocs), avec une bascule Voie / Bloc.
+- **Liste** de toutes les voies / de tous les blocs (page `/liste`) : **faite**, à valider par
+  l'utilisateur.
 - Détail d'une voie ou d'un bloc et ajout à la séance du jour : **fait**.
 - Page « Séance » : **fonctionne**, mais les mètres grimpés valent 0 (hauteurs inconnues).
 - Statistiques et évolution : **à faire**.
-- Tests : 42 passent. Build de production : OK.
-- Git : les captures (`bloc.jpg`, `voie.jpg`) et `carte.html` sont versionnées. **Non commité** :
-  la correction des numéros de blocs, l'audit et la mise à jour de la doc.
+- Tests : 64 passent. Build de production : OK.
+- Git : tout est commité, y compris les captures (`bloc.jpg`, `voie.jpg`) et `carte.html`.
 
 ## Journal d'avancement
 
@@ -65,7 +66,33 @@ Ces fichiers venaient d'un autre projet (« la-liste-a-mamie ») et n'étaient p
 - Message de confirmation rendu neutre (« Ajouté à ta séance : … »), valable pour un bloc.
 - Vérifié : tests, build, et superposition des points sur le SVG comparée à `bloc.jpg`.
 
+### 25/12/2026 — page Liste
+
+- Nouvelle page `/liste` (entrée « Liste » dans le menu du bas) : toutes les voies (131) ou
+  tous les blocs (59), sans passer par le plan. Colonnes comme dans l'appli de la salle :
+  propriétés (style + profil), relais ou secteur, cotation (cercle coloré), couleur (pastille
+  + nom).
+- Tri par relais/secteur (défaut) ou par cotation ; un second clic inverse l'ordre.
+- Un clic sur une ligne déplie le détail et le formulaire d'ajout à la séance.
+- Extraits en composants ou services partagés avec la page Plan : bascule Voie / Bloc
+  (`DisciplineSwitch`), message de confirmation (`ConfirmationService`), pluriel
+  (`plural()`), message d'ajout (`addedToSessionMessage()`).
+- Les couleurs du cercle de cotation (3 jaune, 4 jaune-orangé, 5 orange, 6 bleu, 7 rouge,
+  8 gris) viennent de l'application de la salle.
+- Vérifié : tests, build, et capture de la page comparée à la capture fournie (mêmes voies
+  aux relais 3, 5 et 6).
+
 ## Remarques
+
+### Page Liste
+
+- **Bascule Voie / Bloc non partagée** entre les pages Plan et Liste : chacune repart sur
+  « Voie » quand on y revient.
+- **Pas de filtre** (cotation, couleur, profil) : seulement le tri. Avec 131 voies, le
+  défilement reste long.
+- **Mise en page mobile** vérifiée à 500 px de large seulement (Edge headless).
+- Le style des voies (continuité, résistance, bloc) et des blocs (classic, coordo…) est
+  affiché en texte, sans la couleur de l'appli d'origine (non relevée).
 
 ### Plan des blocs : numéros
 
@@ -90,15 +117,15 @@ données extraites de `carte.html`.
   on ne peut pas faire mieux sans le plan d'origine.
 - **Relais 25** : aucun point d'origine à cet endroit sur la capture ; position déduite,
   **confirmée par l'utilisateur**. Il n'a qu'une voie (7c vert, résistance, dévers).
-- **Relais 40** : la couleur « mauve » apparaît deux fois (6a+ et 6b+), seul relais dans
-  ce cas, et il a aussi deux 6a+ : probable erreur de la source. Relais 7 : une seule voie
-  (4 vert).
+- **Relais 40** : la couleur « mauve » apparaît deux fois (6a+ et 6b+) et il a deux 6a+ :
+  **confirmé par l'utilisateur**, c'est bien le cas dans la salle (pas une erreur
+  d'extraction). Relais 7 : une seule voie (4 vert).
 - **Voies sans étiquette** : 6b+ du relais 35 sans couleur, 4 vert du relais 11 sans style
-  ni profil.
+  ni profil : **confirmé par l'utilisateur**, la source est correcte.
 - **Cohérence de la source** : la couleur du cercle de cotation suit toujours la même
   échelle (3 jaune, 4 jaune-orangé, 5 orange, 6 bleu, 7 rouge, 8 gris) : pas d'anomalie.
-- **Libellés** : « continuité » et « résistance » sont devinés ; 30 voies portent le style
-  « bloc », ambigu dans l'onglet Voie ; les styles des blocs sont affichés tels quels
+- **Libellés** : « conti » = « continuité » et « rési » = « résistance », **confirmé par
+  l'utilisateur** ; 30 voies portent le style « bloc », ambigu dans l'onglet Voie ; les styles des blocs sont affichés tels quels
   (classic, coordo, physic, technic, tricky).
 - **Couleurs** : les codes hexadécimaux des prises sont les miens, sans référence dans la
   source ; le blanc (#f2f2f2) se distingue mal du fond clair.
@@ -119,10 +146,6 @@ données extraites de `carte.html`.
 - **Hauteurs inconnues** : `carte.html` n'en contient pas. Une montée ajoutée compte 0 m,
   donc le résumé « m grimpés » et la future stat des mètres cumulés sont faussés tant
   qu'on n'a pas les hauteurs.
-- **Voies incomplètes dans la source** : le 6b+ du relais 35 n'a pas de couleur, la voie 4
-  du relais 11 n'a ni style ni profil.
-- **Libellés devinés** : « conti » devient « continuité » et « rési » devient
-  « résistance ». À confirmer.
 - **Hauteur des blocs** : inconnue elle aussi. Faut-il compter des mètres pour un bloc ?
   Aujourd'hui, un bloc ajouté vaut 0 m.
 - **Anciens relais** : les ids des secteurs ont changé (`3` devient `R3`) ; sans effet sur
@@ -159,6 +182,10 @@ données extraites de `carte.html`.
 - Les positions du relais 25 et du secteur 13 sont correctes.
 - La salle de blocs recouvre la boutique sur le plan parce qu'elle est à un autre niveau.
 - Les numéros des secteurs de blocs (capture nette) : voir « Plan des blocs : numéros ».
+- Relais 40 : couleur « mauve » en double (6a+ et 6b+) et deux 6a+, c'est conforme à la salle.
+- Relais 35 : le 6b+ n'a pas de couleur, c'est normal.
+- Relais 11 : la voie 4 vert n'a ni style ni profil, c'est normal.
+- Vocabulaire : « conti » = continuité, « rési » = résistance.
 
 ## Questions ouvertes
 
@@ -166,15 +193,14 @@ données extraites de `carte.html`.
 
 1. **Hauteurs** : as-tu les hauteurs des voies (par mur, par relais ou voie par voie) ?
 2. **Mètres des blocs** : les blocs doivent-ils compter dans les mètres grimpés ?
-3. **Libellés** : « conti » = continuité et « rési » = résistance, exact ? Comment afficher le
-   style « bloc » des 30 voies de l'onglet Voie ?
-4. **Relais 40** : mauve en double (6a+ et 6b+) et deux 6a+ : erreur de la source ? À
-   vérifier dans l'appli de la salle.
-5. **Pastilles sur mobile** : elles se chevauchent à 100 % (28 paires). Les réduire, ouvrir le
+3. **Style « bloc »** : comment afficher le style « bloc » des 30 voies de l'onglet Voie ?
+4. **Pastilles sur mobile** : elles se chevauchent à 100 % (28 paires). Les réduire, ouvrir le
    plan zoomé par défaut sur mobile, ou autre ?
-6. **Contraste** : assombrir l'orange des numéros (3,5:1 aujourd'hui) ?
-7. **Nommage** : renommer `Sector` en `PlanPoint` (« relais » pour les voies, « secteur »
+5. **Contraste** : assombrir l'orange des numéros (3,5:1 aujourd'hui) ?
+6. **Nommage** : renommer `Sector` en `PlanPoint` (« relais » pour les voies, « secteur »
    pour les blocs) pour lever la confusion dans le code ?
+7. **Liste** : faut-il garder la bascule Voie / Bloc entre le Plan et la Liste, et ajouter des
+   filtres (cotation, couleur, profil) ?
 
 ## Prochaines étapes possibles
 
