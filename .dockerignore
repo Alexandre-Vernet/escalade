@@ -6,6 +6,4 @@ dist
 .idea
 .vscode
 coverage
-carte.html
-carte.jpg
 *.md
