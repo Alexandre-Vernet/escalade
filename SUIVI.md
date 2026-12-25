@@ -105,9 +105,6 @@ données extraites de `carte.html`.
 
 ### Déploiement
 
-- **Non testé** : l'envoi sur Docker Hub, la connexion SSH et le redéploiement. Cela
-  demande les secrets du dépôt (`DOCKERHUB_*`, `SERVER_*`) et l'environnement
-  `production` côté GitHub.
 - **`docker-compose.yml` du dépôt n'est pas déployé par le workflow** : le serveur utilise
   sa propre copie dans `/home/debian/apps/escalade/`. Toute modification du compose
   (port 3021, nom du conteneur…) est à reporter à la main sur le serveur.
