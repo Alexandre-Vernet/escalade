@@ -8,6 +8,12 @@ describe('gradeRank', () => {
     expect(gradeRank('4a')).toBe(6);
   });
 
+  it('lit les cotations sans lettre comme la lettre « a »', () => {
+    expect(gradeRank('3')).toBe(gradeRank('3a'));
+    expect(gradeRank('4')).toBe(gradeRank('4a'));
+    expect(gradeRank('4')!).toBeLessThan(gradeRank('4a+')!);
+  });
+
   it('ignore la casse et les espaces', () => {
     expect(gradeRank(' 6A+ ')).toBe(gradeRank('6a+'));
   });
@@ -27,6 +33,7 @@ describe('compareGrades', () => {
 
 describe('gradeLevel', () => {
   it('classe chaque cotation dans un niveau', () => {
+    expect(gradeLevel('3')).toBe('débutant');
     expect(gradeLevel('4c+')).toBe('débutant');
     expect(gradeLevel('5a')).toBe('intermédiaire');
     expect(gradeLevel('6c+')).toBe('confirmé');

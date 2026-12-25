@@ -39,7 +39,7 @@ export class SessionService {
       routeId: route.id,
       date: this.today(),
       grade: route.grade,
-      heightM: route.heightM,
+      heightM: route.heightM ?? 0,
       topped: details.topped,
       flash: details.topped && details.flash,
       feeling: { ...details.feeling },

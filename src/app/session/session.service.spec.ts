@@ -1,7 +1,11 @@
 import { TestBed } from '@angular/core/testing';
-import { ROUTES } from '../climbing/gym-data';
+import { ClimbRoute } from '../climbing/route.model';
 import { NewSessionEntry } from './session.model';
 import { SESSION_STORAGE_KEY, SessionService } from './session.service';
+
+const SHORT_ROUTE: ClimbRoute = { id: 'a', sectorId: '3', grade: '6a', heightM: 12 };
+const LONG_ROUTE: ClimbRoute = { id: 'b', sectorId: '3', grade: '6b', heightM: 18 };
+const UNMEASURED_ROUTE: ClimbRoute = { id: 'c', sectorId: '3', grade: '4' };
 
 const DETAILS: NewSessionEntry = {
   topped: true,
@@ -21,18 +25,27 @@ describe('SessionService', () => {
   it('ajoute une voie à la séance du jour et cumule les mètres', () => {
     const service = createService();
 
-    service.add(ROUTES[0], DETAILS);
-    service.add(ROUTES[3], { ...DETAILS, topped: false });
+    service.add(SHORT_ROUTE, DETAILS);
+    service.add(LONG_ROUTE, { ...DETAILS, topped: false });
 
     expect(service.todayEntries().length).toBe(2);
-    expect(service.todayMeters()).toBe(ROUTES[0].heightM + ROUTES[3].heightM);
+    expect(service.todayMeters()).toBe(SHORT_ROUTE.heightM! + LONG_ROUTE.heightM!);
     expect(service.todayToppedCount()).toBe(1);
+  });
+
+  it('compte 0 m pour une voie dont la hauteur est inconnue', () => {
+    const service = createService();
+
+    const entry = service.add(UNMEASURED_ROUTE, DETAILS);
+
+    expect(entry.heightM).toBe(0);
+    expect(service.todayMeters()).toBe(0);
   });
 
   it('ne garde pas un flash sur une voie non enchaînée', () => {
     const service = createService();
 
-    const entry = service.add(ROUTES[0], { ...DETAILS, topped: false, flash: true });
+    const entry = service.add(SHORT_ROUTE, { ...DETAILS, topped: false, flash: true });
 
     expect(entry.flash).toBe(false);
   });
@@ -40,7 +53,7 @@ describe('SessionService', () => {
   it('persiste les montées dans le localStorage', () => {
     const service = createService();
 
-    service.add(ROUTES[0], DETAILS);
+    service.add(SHORT_ROUTE, DETAILS);
     TestBed.tick();
 
     expect(JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY)!)).toHaveLength(1);
@@ -48,7 +61,7 @@ describe('SessionService', () => {
 
   it('supprime puis restaure une montée sans doublon', () => {
     const service = createService();
-    const entry = service.add(ROUTES[0], DETAILS);
+    const entry = service.add(SHORT_ROUTE, DETAILS);
 
     const removed = service.remove(entry.id)!;
     expect(service.todayEntries()).toEqual([]);

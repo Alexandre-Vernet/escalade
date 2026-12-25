@@ -1,10 +1,13 @@
 import { Component, computed, input, linkedSignal, output } from '@angular/core';
 import { gradeLevel } from '../climbing/grade';
 import { holdColorHex } from '../climbing/hold-colors';
+import { routeLabel } from '../climbing/route-label';
 import { ClimbRoute } from '../climbing/route.model';
 import { FEELING_CRITERIA } from '../session/feeling-criteria';
 import { DEFAULT_FEELING_VALUE, MAX_FEELING, MIN_FEELING } from '../session/session-storage';
 import { Feeling, FeelingKey, NewSessionEntry } from '../session/session.model';
+
+const UNKNOWN_VALUE_LABEL = 'non renseigné';
 
 function defaultFeeling(): Feeling {
   return {
@@ -32,10 +35,23 @@ export class RouteDetail {
   protected readonly flash = linkedSignal({ source: this.route, computation: () => false });
   protected readonly feeling = linkedSignal({ source: this.route, computation: defaultFeeling });
 
+  protected readonly title = computed(() => routeLabel(this.route()));
   protected readonly colorHex = computed(() => holdColorHex(this.route().color));
+  protected readonly holdsLabel = computed(
+    () => `Prises ${this.route().color ?? UNKNOWN_VALUE_LABEL}`,
+  );
   protected readonly level = computed(() => gradeLevel(this.route().grade) ?? 'non coté');
-  protected readonly height = computed(() => `${this.route().heightM} m`);
-  protected readonly holdTypes = computed(() => this.route().holdTypes.join(', '));
+  protected readonly height = computed(() => {
+    const heightM = this.route().heightM;
+
+    if (!heightM) {
+      return UNKNOWN_VALUE_LABEL;
+    }
+
+    return `${heightM} m`;
+  });
+  protected readonly style = computed(() => this.route().style ?? UNKNOWN_VALUE_LABEL);
+  protected readonly profile = computed(() => this.route().profile ?? UNKNOWN_VALUE_LABEL);
   protected readonly flashDisabled = computed(() => !this.topped());
 
   protected setTopped(checked: boolean): void {

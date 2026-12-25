@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { holdColorHex } from '../climbing/hold-colors';
+import { routeLabel } from '../climbing/route-label';
 import { RouteService } from '../climbing/route.service';
 import { FEELING_CRITERIA } from '../session/feeling-criteria';
 import { MAX_FEELING } from '../session/session-storage';
@@ -87,7 +88,7 @@ export class SessionPage {
 
     return {
       entry,
-      name: route?.name ?? 'Voie démontée',
+      name: route ? routeLabel(route) : 'Voie démontée',
       colorHex: route ? holdColorHex(route.color) : 'transparent',
       status: this.statusOf(entry),
       feelings: FEELING_CRITERIA.map(

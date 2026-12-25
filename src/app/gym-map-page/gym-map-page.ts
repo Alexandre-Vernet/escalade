@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { holdColorHex } from '../climbing/hold-colors';
+import { routeLabel } from '../climbing/route-label';
 import { RouteService } from '../climbing/route.service';
 import { ClimbRoute, Sector } from '../climbing/route.model';
 import { RouteDetail } from '../route-detail/route-detail';
@@ -7,18 +8,25 @@ import { NewSessionEntry } from '../session/session.model';
 import { SessionService } from '../session/session.service';
 
 const CONFIRMATION_DURATION_MS = 2500;
+const NORMAL_ZOOM_PERCENT = 100;
+const ZOOMED_PERCENT = 220;
 
 interface SectorPin {
   sector: Sector;
+  number: string;
   label: string;
-  colors: string[];
   selected: boolean;
 }
 
 interface RouteRow {
   route: ClimbRoute;
+  label: string;
   colorHex: string;
   selected: boolean;
+}
+
+function plural(count: number, singular: string, pluralForm: string): string {
+  return `${count} ${count > 1 ? pluralForm : singular}`;
 }
 
 @Component({
@@ -33,18 +41,27 @@ export class GymMapPage {
 
   private readonly selectedSectorId = signal<string | null>(null);
   private readonly selectedRouteId = signal<string | null>(null);
+  private readonly zoomed = signal(false);
   private confirmationTimer: ReturnType<typeof setTimeout> | undefined;
 
   protected readonly confirmation = signal<string | null>(null);
 
+  protected readonly planWidthPercent = computed(() =>
+    this.zoomed() ? ZOOMED_PERCENT : NORMAL_ZOOM_PERCENT,
+  );
+
+  protected readonly zoomLabel = computed(() =>
+    this.zoomed() ? 'Réduire le plan' : 'Agrandir le plan',
+  );
+
   protected readonly pins = computed<SectorPin[]>(() =>
     this.routeService.sectors().map((sector) => {
-      const routes = this.routeService.routesOfSector(sector.id);
+      const routeCount = this.routeService.routesOfSector(sector.id).length;
 
       return {
         sector,
-        label: `${sector.name} — ${routes.length} voies`,
-        colors: routes.map((route) => holdColorHex(route.color)),
+        number: sector.id,
+        label: `${sector.name} — ${plural(routeCount, 'voie', 'voies')}`,
         selected: sector.id === this.selectedSectorId(),
       };
     }),
@@ -65,6 +82,7 @@ export class GymMapPage {
 
     return this.routeService.routesOfSector(id).map((route) => ({
       route,
+      label: routeLabel(route),
       colorHex: holdColorHex(route.color),
       selected: route.id === this.selectedRouteId(),
     }));
@@ -75,6 +93,10 @@ export class GymMapPage {
 
     return id ? this.routeService.findRoute(id) : undefined;
   });
+
+  protected toggleZoom(): void {
+    this.zoomed.update((zoomed) => !zoomed);
+  }
 
   protected selectSector(sectorId: string): void {
     this.selectedSectorId.set(sectorId);
@@ -89,7 +111,7 @@ export class GymMapPage {
 
   protected addToSession(route: ClimbRoute, details: NewSessionEntry): void {
     this.sessionService.add(route, details);
-    this.showConfirmation(`« ${route.name} » ajoutée à ta séance`);
+    this.showConfirmation(`${routeLabel(route)} (${route.grade}) ajoutée à ta séance`);
   }
 
   private showConfirmation(message: string): void {

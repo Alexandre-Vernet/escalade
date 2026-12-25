@@ -1,4 +1,5 @@
-const GRADE_PATTERN = /^([3-9])([abc])(\+?)$/;
+// La salle note « 3 » et « 4 » sans lettre : on les range comme « 3a » et « 4a ».
+const GRADE_PATTERN = /^([3-9])(?:([abc])(\+?))?$/;
 const LETTER_RANK: Record<string, number> = { a: 0, b: 1, c: 2 };
 const STEPS_PER_NUMBER = 6;
 
@@ -17,7 +18,7 @@ export function gradeRank(grade: string): number | null {
 
   const [, number, letter, plus] = match;
 
-  return (Number(number) - 3) * STEPS_PER_NUMBER + LETTER_RANK[letter] * 2 + (plus ? 1 : 0);
+  return (Number(number) - 3) * STEPS_PER_NUMBER + LETTER_RANK[letter ?? 'a'] * 2 + (plus ? 1 : 0);
 }
 
 export function compareGrades(a: string, b: string): number {

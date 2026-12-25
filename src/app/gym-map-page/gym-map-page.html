@@ -1,30 +1,30 @@
 <section class="page">
   <h1>Plan de la salle</h1>
-  <p class="hint">Touche un point pour voir ses voies.</p>
+  <p class="hint">Touche un relais pour voir ses voies.</p>
 
-  <div class="card plan">
-    <!-- Plan provisoire : à remplacer par le vrai plan de la salle. -->
-    <svg class="floor" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      <rect x="1" y="1" width="98" height="98" rx="2" />
-      <path d="M1 8 H99 M5 1 V99 M95 1 V99 M1 92 H40" />
-    </svg>
+  <div class="card plan-card">
+    <button type="button" class="ghost zoom" (click)="toggleZoom()">{{ zoomLabel() }}</button>
 
-    @for (pin of pins(); track pin.sector.id) {
-      <button
-        type="button"
-        class="pin"
-        [class.selected]="pin.selected"
-        [style.left.%]="pin.sector.x"
-        [style.top.%]="pin.sector.y"
-        [attr.aria-label]="pin.label"
-        [attr.aria-pressed]="pin.selected"
-        (click)="selectSector(pin.sector.id)"
-      >
-        @for (color of pin.colors; track $index) {
-          <span class="dot" [style.background]="color"></span>
+    <div class="plan-scroll">
+      <div class="plan" [style.width.%]="planWidthPercent()">
+        <img class="floor" src="plan-albi.svg" alt="Plan de la salle d'escalade d'Albi" />
+
+        @for (pin of pins(); track pin.sector.id) {
+          <button
+            type="button"
+            class="pin"
+            [class.selected]="pin.selected"
+            [style.left.%]="pin.sector.x"
+            [style.top.%]="pin.sector.y"
+            [attr.aria-label]="pin.label"
+            [attr.aria-pressed]="pin.selected"
+            (click)="selectSector(pin.sector.id)"
+          >
+            {{ pin.number }}
+          </button>
         }
-      </button>
-    }
+      </div>
+    </div>
   </div>
 
   @if (selectedSector(); as sector) {
@@ -40,7 +40,7 @@
               (click)="selectRoute(row.route.id)"
             >
               <span class="dot" [style.background]="row.colorHex"></span>
-              <span class="name">{{ row.route.name }}</span>
+              <span class="name">{{ row.label }}</span>
               <span class="grade">{{ row.route.grade }}</span>
             </button>
           </li>

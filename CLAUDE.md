@@ -7,28 +7,46 @@ Ce fichier donne le contexte et les règles à suivre pour travailler sur ce pro
 « Escalade » est une application Angular (front uniquement, pas de backend pour
 l'instant) pour suivre ses séances en salle d'escalade :
 
-1. un **plan interactif** de la salle, où chaque point (secteur) regroupe 2 ou 3 voies ;
-2. le **détail d'une voie** au clic (cotation, niveau, couleur des prises, hauteur,
-   types de prises) ;
+1. un **plan interactif** de la salle d'Albi, où chaque point numéroté (relais, 3 à 44)
+   regroupe 1 à 4 voies ;
+2. le **détail d'une voie** au clic (cotation, niveau, couleur des prises, style, profil,
+   hauteur quand elle sera connue) ;
 3. l'**ajout à la séance du jour** avec cases à cocher (enchaînée, flash) et curseurs
    de ressenti de 1 à 5 (ça tire sur les bras, longueur, prises galères) ;
 4. à venir : **statistiques et évolution** (dont les mètres grimpés cumulés).
 
-Le plan et les voies de `gym-data.ts` sont **provisoires** : l'utilisateur fournira
-le vrai plan de la salle. Il faudra alors remplacer le SVG de `gym-map-page.html` par
-ce plan (image ou SVG dans `public/`) et repositionner les secteurs (`x`/`y` en % du
-plan) dans `gym-data.ts`.
+L'application ne sert que pour **une seule salle : celle d'Albi**. Ses données viennent
+de l'application officielle de la salle :
+
+- `carte.jpg` (capture) : disposition du plan, redessinée en SVG dans
+  `public/plan-albi.svg` (viewBox `0 0 752 852`, les secteurs de `gym-data.ts` sont en %
+  de cette boîte) ;
+- `carte.html` (page enregistrée) : liste des voies. Le plan lui-même n'y figure pas
+  (chargé en JS) ; le « Relais » d'une voie est le numéro du point du plan.
+
+Limites de cette source : les voies n'ont ni nom, ni hauteur, ni types de prises
+(`heightM` est donc absent : 0 m dans les mètres grimpés tant qu'il n'est pas renseigné),
+une voie n'a pas de couleur et une autre pas de style/profil, et le relais 25 n'apparaît
+pas sur la capture (position déduite entre 24 et 26). Les blocs (secteurs S1–S13 de
+`carte.html`) ne sont pas repris : on n'a pas leur plan.
+
+Le suivi du projet (avancement, remarques, questions ouvertes) est dans `SUIVI.md` :
+le mettre à jour à chaque étape significative.
 
 ## Structure
 
 - `src/app/climbing/` — domaine « salle » :
-  - `route.model.ts` — `Sector` (point du plan, coordonnées en %), `ClimbRoute`,
-    `HoldColor`, `HoldType`.
-  - `gym-data.ts` — secteurs et voies de la salle (provisoire). Un secteur a toujours
-    2 ou 3 voies : vérifié par `gym-data.spec.ts`.
-  - `grade.ts` — fonctions pures sur la cotation française : `gradeRank` (tri),
-    `compareGrades`, `gradeLevel` (débutant → expert).
-  - `hold-colors.ts` — couleur de prise → code hexadécimal affiché.
+  - `route.model.ts` — `Sector` (relais : point du plan, coordonnées en %), `ClimbRoute`
+    (couleur, style, profil et hauteur sont optionnels), `HoldColor`, `RouteStyle`,
+    `RouteProfile`.
+  - `gym-data.ts` — relais et voies de la salle d'Albi. Un secteur a 1 à 4 voies :
+    vérifié par `gym-data.spec.ts`.
+  - `grade.ts` — fonctions pures sur la cotation française (« 3 » et « 4 » sans lettre
+    comptent comme « 3a » et « 4a ») : `gradeRank` (tri), `compareGrades`, `gradeLevel`
+    (débutant → expert).
+  - `hold-colors.ts` — couleur de prise → code hexadécimal affiché (pastille vide si la
+    couleur est inconnue).
+  - `route-label.ts` — `routeLabel()` : libellé d'une voie sans nom (« Orange · dièdre »).
   - `route.service.ts` — `RouteService` : accès aux secteurs/voies (voies d'un
     secteur triées par cotation).
 - `src/app/session/` — domaine « séance » :
@@ -43,8 +61,9 @@ plan) dans `gym-data.ts`.
     l'ajouter ici, dans `Feeling` et dans `parseFeeling`.
   - `session.service.ts` — `SessionService` : montées (signal persisté), séance du
     jour, mètres grimpés, ajout/retrait/restauration.
-- `src/app/gym-map-page/` — page « Plan » (route `/`) : plan, points des secteurs,
-  liste des voies du secteur choisi, détail de la voie.
+- `src/app/gym-map-page/` — page « Plan » (route `/`) : plan (`<img>` de
+  `public/plan-albi.svg` + un bouton numéroté par relais, positionné en %), bouton de zoom
+  (le plan défile dans sa carte), liste des voies du relais choisi, détail de la voie.
 - `src/app/route-detail/` — détail d'une voie + formulaire d'ajout à la séance
   (`input` `route`, `output` `added`). Le formulaire se réinitialise quand la voie
   change (`linkedSignal`).

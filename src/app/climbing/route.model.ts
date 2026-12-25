@@ -1,9 +1,11 @@
 export type HoldColor =
-  'jaune' | 'vert' | 'bleu' | 'rouge' | 'noir' | 'blanc' | 'orange' | 'violet' | 'rose';
+  'jaune' | 'vert' | 'bleu' | 'rouge' | 'noir' | 'orange' | 'mauve' | 'rose' | 'gris' | 'marron';
 
-export type HoldType = 'bac' | 'réglette' | 'plat' | 'pince' | 'trou' | 'volume' | 'inverse';
+export type RouteStyle = 'bloc' | 'continuité' | 'résistance';
 
-/** Point du plan de la salle, regroupant 2 ou 3 voies. Coordonnées en % du plan. */
+export type RouteProfile = 'vertical' | 'dalle' | 'dièdre' | 'dévers' | 'toit';
+
+/** Relais de la salle : un point numéroté du plan, avec 1 à 4 voies. Coordonnées en % du plan. */
 export interface Sector {
   id: string;
   name: string;
@@ -14,10 +16,12 @@ export interface Sector {
 export interface ClimbRoute {
   id: string;
   sectorId: string;
-  name: string;
-  /** Cotation française, ex. « 5c », « 6a+ ». */
+  /** Cotation française, ex. « 5c », « 6a+ » (ou « 3 », « 4 » pour les voies faciles). */
   grade: string;
-  color: HoldColor;
-  heightM: number;
-  holdTypes: HoldType[];
+  /** Absente si la salle ne l'indique pas. */
+  color?: HoldColor;
+  style?: RouteStyle;
+  profile?: RouteProfile;
+  /** Pas encore connue pour les voies de la salle : compte pour 0 m dans les mètres grimpés. */
+  heightM?: number;
 }

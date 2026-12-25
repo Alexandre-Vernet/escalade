@@ -1,0 +1,14 @@
+version: '3'
+services:
+  la-liste-a-mamie-app:
+    container_name: la-liste-a-mamie-app
+    restart: always
+    image: alexv31/la-liste-a-mamie:app
+    networks:
+      - la-liste-a-mamie-network
+    ports:
+      - "3016:80"
+
+networks:
+  la-liste-a-mamie-network:
+    driver: bridge

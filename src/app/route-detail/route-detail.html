@@ -2,8 +2,8 @@
   <header>
     <span class="swatch" [style.background]="colorHex()" aria-hidden="true"></span>
     <div>
-      <h2>{{ route().name }}</h2>
-      <p class="hint">Prises {{ route().color }}</p>
+      <h2>{{ title() }}</h2>
+      <p class="hint">{{ holdsLabel() }}</p>
     </div>
     <span class="grade">{{ route().grade }}</span>
   </header>
@@ -18,8 +18,12 @@
       <dd>{{ height() }}</dd>
     </div>
     <div>
-      <dt>Prises</dt>
-      <dd>{{ holdTypes() }}</dd>
+      <dt>Style</dt>
+      <dd>{{ style() }}</dd>
+    </div>
+    <div>
+      <dt>Profil</dt>
+      <dd>{{ profile() }}</dd>
     </div>
   </dl>
 
