@@ -14,7 +14,8 @@ RUN npm run build
 FROM nginx:alpine
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY security-headers.conf /etc/nginx/security-headers.conf
 
-COPY --from=build /app/dist/la-liste-a-mamie/browser /usr/share/nginx/html
+COPY --from=build /app/dist/escalade/browser /usr/share/nginx/html
 
 EXPOSE 80

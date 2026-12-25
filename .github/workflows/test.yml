@@ -1,0 +1,32 @@
+name: Run tests
+
+# Sur main, ces tests sont lancés par docker-build-deploy.yml (workflow_call), qui
+# n'envoie l'image et ne redéploie que s'ils passent.
+on:
+    pull_request:
+    workflow_call:
+
+permissions:
+    contents: read
+
+jobs:
+    tests:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Set up Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: 24
+                  cache: npm
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Run tests
+              run: npm test -- --no-watch
+
+            - name: Build
+              run: npm run build

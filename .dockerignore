@@ -2,9 +2,10 @@ node_modules
 dist
 .angular
 .git
+.github
 .idea
 .vscode
 coverage
-e2e
-test-results
-playwright-report
+carte.html
+carte.jpg
+*.md

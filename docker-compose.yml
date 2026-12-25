@@ -1,14 +1,13 @@
-version: '3'
 services:
-  la-liste-a-mamie-app:
-    container_name: la-liste-a-mamie-app
+  escalade-app:
+    container_name: escalade-app
     restart: always
-    image: alexv31/la-liste-a-mamie:app
+    image: alexv31/escalade:app
     networks:
-      - la-liste-a-mamie-network
+      - escalade-network
     ports:
-      - "3016:80"
+      - "3021:80"
 
 networks:
-  la-liste-a-mamie-network:
+  escalade-network:
     driver: bridge
