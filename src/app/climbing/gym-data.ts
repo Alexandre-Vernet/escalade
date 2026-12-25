@@ -1,9 +1,9 @@
 import { ClimbRoute, Sector } from './route.model';
-import { relaisHeightM } from './wall-height';
+import { BLOC_HEIGHT_M, relaisHeightM } from './wall-height';
 
 // Relais (voies) et secteurs (blocs) de la salle d'Albi, repris de l'application de la
 // salle. Cette source ne donne pas les hauteurs : celles des voies viennent de
-// `relaisHeightM()` ; celles des blocs ne sont pas connues (`heightM` absent).
+// `relaisHeightM()` ; chaque bloc fait `BLOC_HEIGHT_M`.
 export const SECTORS: Sector[] = [
   { id: 'R3', discipline: 'voie', number: 3, name: 'Relais 3', x: 51.7, y: 72.8 },
   { id: 'R4', discipline: 'voie', number: 4, name: 'Relais 4', x: 47.5, y: 78 },
@@ -1174,8 +1174,12 @@ const sectorsById = new Map(SECTORS.map((sector) => [sector.id, sector]));
 export const ROUTES: ClimbRoute[] = ROUTES_WITHOUT_HEIGHT.map((route) => {
   const sector = sectorsById.get(route.sectorId);
 
-  if (sector?.discipline !== 'voie') {
+  if (!sector) {
     return route;
+  }
+
+  if (sector.discipline === 'bloc') {
+    return { ...route, heightM: BLOC_HEIGHT_M };
   }
 
   return { ...route, heightM: relaisHeightM(sector.number) };

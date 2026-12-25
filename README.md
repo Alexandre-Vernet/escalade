@@ -10,20 +10,19 @@ de séance où l'on note son ressenti.
 
 - **Plan interactif de la salle** : chaque point du plan est un secteur qui regroupe
   2 ou 3 voies, avec un aperçu des couleurs de prises.
-- **Détail d'une voie** : cotation, niveau, couleur des prises, hauteur, types de
-  prises.
+- **Détail d'une voie** : cotation, couleur des prises, style, profil.
 - **Ajout à la séance du jour** :
-  - cases à cocher *Enchaînée* et *Flash* ;
+  - nombre d'**essais** et de **réussites** (« j'ai essayé 5 fois, réussi 2 fois ») ;
   - curseurs de ressenti de 1 à 5 : *ça tire sur les bras*, *longueur / endurance*,
     *prises galères*.
-- **Ma séance** : liste des voies du jour, nombre de voies enchaînées et **mètres
-  grimpés**, retrait d'une voie avec possibilité d'annuler.
+- **Ma séance** : liste des voies du jour, nombre d'essais et de réussites et **mètres
+  grimpés** (sur les réussites), retrait d'une voie avec possibilité d'annuler.
 - Données enregistrées dans le navigateur (`localStorage`).
 
 ### À venir
 
 - Le vrai plan de la salle (le plan actuel et les voies sont provisoires).
-- Tableau de statistiques et évolution dans le temps (niveau, mètres cumulés,
+- Tableau de statistiques et évolution dans le temps (cotations, mètres cumulés,
   ressenti…).
 - Historique des séances passées.
 

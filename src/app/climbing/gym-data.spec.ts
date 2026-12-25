@@ -1,7 +1,7 @@
 import { gradeRank } from './grade';
 import { ROUTES, SECTORS } from './gym-data';
 import { Discipline } from './route.model';
-import { relaisHeightM } from './wall-height';
+import { BLOC_HEIGHT_M, relaisHeightM } from './wall-height';
 
 const FIRST_RELAIS = 3;
 const LAST_RELAIS = 44;
@@ -75,14 +75,14 @@ describe('données de la salle', () => {
     }
   });
 
-  it('chaque voie a la hauteur de son relais, et aucun bloc n’a de hauteur', () => {
+  it('chaque voie a la hauteur de son relais et chaque bloc 4 m', () => {
     for (const route of ROUTES) {
       const sector = SECTORS.find((candidate) => candidate.id === route.sectorId)!;
 
       if (sector.discipline === 'voie') {
         expect(route.heightM, route.id).toBe(relaisHeightM(sector.number));
       } else {
-        expect(route.heightM, route.id).toBeUndefined();
+        expect(route.heightM, route.id).toBe(BLOC_HEIGHT_M);
       }
     }
   });

@@ -14,7 +14,7 @@
             <span class="name">{{ row.name }}</span>
             <span class="grade">{{ row.entry.grade }}</span>
           </div>
-          <p class="hint">{{ row.status }} · {{ row.entry.heightM }} m</p>
+          <p class="hint">{{ row.details }}</p>
           <ul class="feelings">
             @for (feeling of row.feelings; track $index) {
               <li>{{ feeling }}</li>

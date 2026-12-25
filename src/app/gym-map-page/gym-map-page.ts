@@ -149,6 +149,8 @@ export class GymMapPage {
 
   protected addToSession(route: ClimbRoute, details: NewSessionEntry): void {
     this.sessionService.add(route, details);
-    this.confirmationService.show(addedToSessionMessage(route));
+    this.confirmationService.show(
+      addedToSessionMessage(route, details.attempts, details.successes),
+    );
   }
 }

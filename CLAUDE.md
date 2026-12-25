@@ -12,10 +12,13 @@ l'instant) pour suivre ses séances en salle d'escalade :
    plan des blocs, chaque point (secteur S1–S7, S9, S12, S13) regroupe 2 à 14 blocs ;
 2. une **liste** de toutes les voies (ou de tous les blocs), sans passer par le plan, triable
    par relais/secteur ou par cotation, inspirée de l'application de la salle ;
-3. le **détail d'une voie ou d'un bloc** au clic (cotation, niveau, couleur des prises,
-   style, profil, hauteur pour les voies) ;
-4. l'**ajout à la séance du jour** avec cases à cocher (enchaînée, flash) et curseurs
-   de ressenti de 1 à 5 (ça tire sur les bras, longueur, prises galères) ;
+3. le **détail d'une voie ou d'un bloc** au clic (cotation, couleur des prises, style,
+   profil). Pas de « niveau » (débutant, expert…) : la cotation suffit ; pas de hauteur non
+   plus, elle n'apparaît que sur la page Séance ;
+4. l'**ajout à la séance du jour** avec un nombre d'**essais** et de **réussites** (« j'ai
+   essayé 5 fois, réussi 2 fois » ; 1 et 1 par défaut) et des curseurs de ressenti de 1 à 5
+   (ça tire sur les bras, longueur, prises galères). Il n'y a plus de notion d'enchaînée ni
+   de flash ;
 5. à venir : **statistiques et évolution** (dont les mètres grimpés cumulés).
 
 L'application ne sert que pour **une seule salle : celle d'Albi**. Ses données viennent
@@ -31,9 +34,9 @@ Les ids de secteur sont préfixés par leur discipline : `R3` (relais 3), `S7` (
 blocs 7). Les secteurs de blocs n'ont pas de numéros 8, 10 et 11 (absents de la source).
 
 Hauteurs (renseignées par l'utilisateur, absentes de la source) : les voies des relais 3 à 17,
-43 et 44 font **10 m**, toutes les autres **15 m** (`wall-height.ts`, appliqué dans
-`gym-data.ts`). Les **blocs n'ont pas de hauteur** (`heightM` absent) et comptent 0 m dans
-les mètres grimpés.
+43 et 44 font **10 m**, toutes les autres **15 m**, et chaque **bloc 4 m**
+(`wall-height.ts`, appliqué dans `gym-data.ts`). Elles ne servent qu'au calcul des mètres
+grimpés, affichés sur la page Séance.
 
 Autres limites de cette source : les voies et blocs n'ont ni nom, ni types de prises, une voie n'a pas de couleur et une autre pas de style/profil, et le relais 25 n'apparaît
 pas sur la capture (sa position, entre 24 et 26, a été confirmée par l'utilisateur). Sur le
@@ -52,38 +55,47 @@ le mettre à jour à chaque étape significative.
 - `src/app/climbing/` — domaine « salle » :
   - `route.model.ts` — `Sector` (point du plan d'une `Discipline` : relais de voies ou
     secteur de blocs, coordonnées en %), `ClimbRoute` (une voie **ou un bloc**, sa
-    discipline est celle de son secteur ; couleur, style, profil et hauteur optionnels),
+    discipline est celle de son secteur ; couleur, style, profil optionnels ; `heightM`
+    renseigné pour toutes les voies et tous les blocs de `gym-data.ts`),
     `HoldColor`, `RouteStyle`, `RouteProfile`.
   - `gym-data.ts` — relais, secteurs de blocs, voies et blocs de la salle d'Albi. Un relais
     a 1 à 4 voies, un secteur de blocs 1 à 14 : vérifié par `gym-data.spec.ts`.
-  - `wall-height.ts` — `relaisHeightM()` : hauteur d'une voie selon son relais (10 m ou 15 m).
+  - `wall-height.ts` — `relaisHeightM()` : hauteur d'une voie selon son relais (10 m ou 15 m) ;
+    `BLOC_HEIGHT_M` : 4 m pour chaque bloc.
   - `grade-colors.ts` — couleur du cercle de cotation par dizaine (3 jaune … 7 rouge, 8 gris),
     reprise de l'application de la salle.
   - `route-sort.ts` — `compareRoutes()` : tri des voies par secteur ou par cotation (l'autre
     critère départage).
   - `grade.ts` — fonctions pures sur la cotation française (« 3 », « 4 » et « 4+ » sans
-    lettre comptent comme « 3a », « 4a » et « 4a+ ») : `gradeRank` (tri), `compareGrades`,
-    `gradeLevel` (débutant → expert).
+    lettre comptent comme « 3a », « 4a » et « 4a+ ») : `gradeRank` (tri), `compareGrades`.
   - `hold-colors.ts` — couleur de prise → code hexadécimal affiché (pastille vide si la
     couleur est inconnue).
   - `route-label.ts` — `routeLabel()` : libellé d'une voie sans nom (« Orange · dièdre »).
   - `route.service.ts` — `RouteService` : accès aux secteurs (`sectorsOf(discipline)`) et
     aux voies/blocs (`routesOfDiscipline`, ou ceux d'un secteur triés par cotation).
 - `src/app/session/` — domaine « séance » :
-  - `session.model.ts` — `SessionEntry` (une montée), `Feeling` (ressenti 1–5).
+  - `session.model.ts` — `SessionEntry` (une ligne de séance : une voie avec `attempts`
+    essais, de 1 à 50, et `successes` réussites, de 0 à `attempts`), `Feeling` (ressenti
+    1–5).
     La cotation et la hauteur sont **copiées** dans l'entrée au moment de l'ajout :
     la salle change ses voies, l'historique et les stats doivent rester justes.
   - `session-storage.ts` — `parseStoredEntries()` relit le `localStorage` sans lui
     faire confiance (JSON invalide, champs manquants, ressenti hors bornes).
     Tout nouveau champ de `SessionEntry` doit y être relu avec une valeur par défaut.
+    `normalizeAttempts()` et `normalizeSuccesses()` bornent essais et réussites. Les anciennes
+    montées (`count`, `topped`, `flash`) sont migrées à la lecture : `count` devient le nombre
+    d'essais, tous réussis si `topped`, aucun sinon ; le flash est perdu.
     `toLocalDateKey()` donne le jour local (AAAA-MM-JJ) d'une séance.
   - `feeling-criteria.ts` — libellés des curseurs de ressenti. Ajouter un critère =
     l'ajouter ici, dans `Feeling` et dans `parseFeeling`.
-  - `session.service.ts` — `SessionService` : montées (signal persisté), séance du
-    jour, mètres grimpés, ajout/retrait/restauration.
+  - `session.service.ts` — `SessionService` : lignes de séance (signal persisté), séance du
+    jour, total d'essais et de réussites, mètres grimpés (hauteur × réussites : un essai raté
+    ne compte pas), ajout/retrait/restauration.
 - `src/app/shared/` — `plural()`, pluriel français partagé.
 - `src/app/confirmation/` — `ConfirmationService` : message éphémère (toast) affiché par la
   page qui l'a demandé.
+- `src/app/count-stepper/` — compteur à boutons − et + borné (`input` `label`, `value`, `min`,
+  `max` ; `output` `changed`), utilisé pour les essais et les réussites.
 - `src/app/discipline-switch/` — bascule Voie / Bloc (`input` `value`, `output` `changed`),
   partagée par les pages Plan et Liste.
 - `src/app/gym-map-page/` — page « Plan » (route `/`) : bascule Voie / Bloc (changer de

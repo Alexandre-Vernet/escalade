@@ -10,14 +10,6 @@
 
   <dl class="facts">
     <div>
-      <dt>Niveau</dt>
-      <dd>{{ level() }}</dd>
-    </div>
-    <div>
-      <dt>Hauteur</dt>
-      <dd>{{ height() }}</dd>
-    </div>
-    <div>
       <dt>Style</dt>
       <dd>{{ style() }}</dd>
     </div>
@@ -30,25 +22,20 @@
   <form class="log" (submit)="submit($event)">
     <h3>Ajouter à ma séance</h3>
 
-    <div class="checks">
-      <label>
-        <input
-          type="checkbox"
-          [checked]="topped()"
-          (change)="setTopped($any($event.target).checked)"
-        />
-        Enchaînée
-      </label>
-      <label>
-        <input
-          type="checkbox"
-          [checked]="flash()"
-          [disabled]="flashDisabled()"
-          (change)="flash.set($any($event.target).checked)"
-        />
-        Flash (du premier coup)
-      </label>
-    </div>
+    <app-count-stepper
+      label="Essais"
+      [value]="attempts()"
+      [min]="minAttempts"
+      [max]="maxAttempts"
+      (changed)="setAttempts($event)"
+    />
+    <app-count-stepper
+      label="Réussites"
+      [value]="successes()"
+      [min]="minSuccesses"
+      [max]="attempts()"
+      (changed)="successes.set($event)"
+    />
 
     @for (criterion of criteria; track criterion.key) {
       <label class="slider">

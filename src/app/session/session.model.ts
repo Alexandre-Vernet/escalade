@@ -10,7 +10,7 @@ export interface Feeling {
 
 export type FeelingKey = keyof Feeling;
 
-/** Une montée ajoutée à une séance. */
+/** Une voie (ou un bloc) travaillée pendant une séance : ses essais et ses réussites. */
 export interface SessionEntry {
   id: string;
   routeId: string;
@@ -22,9 +22,11 @@ export interface SessionEntry {
    */
   grade: string;
   heightM: number;
-  topped: boolean;
-  flash: boolean;
+  /** Nombre d'essais (de montées), au moins 1. */
+  attempts: number;
+  /** Nombre d'essais réussis, de 0 à `attempts`. */
+  successes: number;
   feeling: Feeling;
 }
 
-export type NewSessionEntry = Pick<SessionEntry, 'topped' | 'flash' | 'feeling'>;
+export type NewSessionEntry = Pick<SessionEntry, 'attempts' | 'successes' | 'feeling'>;

@@ -10,11 +10,14 @@ Dernière mise à jour : 25/12/2026.
 - **Liste** de toutes les voies / de tous les blocs (page `/liste`) : **faite**, à valider par
   l'utilisateur.
 - Détail d'une voie ou d'un bloc et ajout à la séance du jour : **fait**.
-- Page « Séance » : **fonctionne** ; les mètres grimpés comptent les voies (10 m ou 15 m),
-  pas les blocs (hauteur inconnue, 0 m).
+- Page « Séance » : **fonctionne** ; les mètres grimpés valent la hauteur (voies 10 m ou
+  15 m, blocs 4 m) multipliée par le nombre de **réussites** (un essai raté ne compte pas).
+  C'est le seul endroit où les hauteurs s'affichent.
+- **Essais et réussites** à l'ajout (« 5 essais, 2 réussites », 1 et 1 par défaut) : **fait**,
+  en remplacement de « enchaînée » et « flash ».
 - Statistiques et évolution : **à faire**.
-- Tests : 64 passent. Build de production : OK.
-- Git : tout est commité, y compris les captures (`bloc.jpg`, `voie.jpg`) et `carte.html`.
+- Tests : 106 passent. Build de production : OK.
+- Git : captures, `carte.html` et hauteurs commités. **Non commité** : essais et réussites.
 
 ## Journal d'avancement
 
@@ -87,11 +90,50 @@ Ces fichiers venaient d'un autre projet (« la-liste-a-mamie ») et n'étaient p
 
 - **Fait** : 10 m pour les relais 3 à 17, 43 et 44 ; 15 m pour tous les autres (donnée de
   l'utilisateur). La règle est dans `wall-height.ts`, appliquée aux voies dans `gym-data.ts`.
-- Visible dans le détail d'une voie (« 10 m » / « 15 m ») et dans le total « m grimpés » de
-  la page Séance.
-- Les blocs restent sans hauteur (« non renseigné »).
+- Elle était d'abord visible dans le détail d'une voie ; ce n'est plus le cas (voir plus bas).
+- Les blocs ont ensuite reçu 4 m (voir plus bas).
+
+### 25/12/2026 — essais et réussites (remplace « enchaînée » et « flash »)
+
+- Un nombre de montées avait d'abord été ajouté ; il est **fusionné** avec la réussite : le
+  formulaire (pages Plan et Liste) a deux compteurs, **Essais** (1 à 50) et **Réussites**
+  (0 à nombre d'essais), 1 et 1 par défaut. Retirer des essais ramène les réussites au
+  maximum permis ; les deux reviennent à 1 après l'ajout et quand on change de voie.
+- Les cases « Enchaînée » et « Flash » sont **supprimées**.
+- Le résumé de la page Séance devient « 6 essais · 3 réussites · 35 m grimpés » ; chaque ligne
+  indique « 5 essais · 2 réussites · 20 m ».
+- **Mètres** : hauteur × **réussites** (un essai raté ne compte pas). Choix de ma part, voir
+  les questions ouvertes.
+- Message de confirmation : « … (6a) · 2 réussites sur 5 essais » (rien si 1 essai, 1
+  réussite).
+- Les montées déjà enregistrées sont **migrées** à la lecture : l'ancien nombre de montées
+  devient le nombre d'essais, tous réussis si elles étaient enchaînées, aucun sinon.
+- Nouveau composant `CountStepper` (boutons − et +), partagé par les deux compteurs.
+- Vérifié : tests, build, et parcours dans Edge (liste, ligne dépliée, 4 × « + » sur les
+  essais, 1 × « + » sur les réussites, ajout, page Séance : « 5 essais · 2 réussites · 20 m »).
+
+### 25/12/2026 — niveau, hauteurs et blocs
+
+- **Niveau de difficulté supprimé** (débutant, intermédiaire, confirmé, expert) : il doublait la
+  cotation. `gradeLevel()` et son type sont retirés, ainsi que la ligne « Niveau » du détail.
+- **Hauteur retirée du détail** d'une voie ou d'un bloc : elle ne s'affiche plus que sur la
+  page Séance (par ligne et dans le total « m grimpés »).
+- **Blocs : 4 m** chacun (`BLOC_HEIGHT_M`). Ils comptent donc dans les mètres, à raison de 4 m par
+  réussite.
+- Vérifié : tests, build.
 
 ## Remarques
+
+### Essais et réussites
+
+- **Le flash a disparu** : on ne garde plus l'ordre des essais, donc on ne peut pas dire si
+  une réussite était « du premier coup ». Les anciens flashs migrés deviennent 1 essai, 1
+  réussite.
+- **Même ressenti** pour tous les essais d'une ligne.
+- **Pas de saisie au clavier** : on règle avec − et + (50 essais = 49 clics). Le maximum de
+  50 est un choix de ma part.
+- **Mètres sur les réussites seulement** : un essai raté ne rapporte rien, même s'il est monté
+  à moitié (on ne sait pas jusqu'où).
 
 ### Page Liste
 
@@ -157,7 +199,8 @@ données extraites de `carte.html`.
   voie. Une voie plus courte ou plus longue que son relais serait fausse.
 - **Montées déjà enregistrées** : la hauteur est copiée à l'ajout ; les montées ajoutées avant
   cette mise à jour gardent 0 m.
-- **Hauteur des blocs** : inconnue. Un bloc ajouté vaut 0 m.
+- **Hauteur des blocs** : 4 m pour chaque bloc (donnée de l'utilisateur), la même pour tous les
+  murs de blocs.
 - **Anciens relais** : les ids des secteurs ont changé (`3` devient `R3`) ; sans effet sur
   les montées enregistrées, qui ne retiennent que l'id de la voie.
 - **Précision du plan** : le SVG est tracé à l'œil sur une capture, donc approximatif
@@ -196,16 +239,19 @@ données extraites de `carte.html`.
 - Relais 35 : le 6b+ n'a pas de couleur, c'est normal.
 - Relais 11 : la voie 4 vert n'a ni style ni profil, c'est normal.
 - Vocabulaire : « conti » = continuité, « rési » = résistance.
+- Le niveau de difficulté (débutant, intermédiaire, confirmé, expert) est redondant avec la
+  cotation : supprimé.
+- Les hauteurs ne s'affichent que sur la page Séance, pas dans le détail d'une voie.
+- Chaque mur de blocs fait 4 m.
 
 ## Questions ouvertes
 
 À trancher plus tard (l'utilisateur a noté ces questions) :
 
-1. **Mètres des blocs** : les blocs doivent-ils compter dans les mètres grimpés (et avec
-   quelle hauteur) ?
-2. **Mètres et enchaînement** : aujourd'hui une montée compte sa hauteur entière même si la
-   voie n'est pas enchaînée (essai raté). Faut-il ne compter que les voies enchaînées, ou
-   compter la moitié ?
+1. **Mètres des essais ratés** : les mètres comptent seulement les réussites. Faut-il aussi
+   compter les essais ratés (hauteur entière, ou une fraction) ?
+2. **Essais et ressenti** : te convient-il qu'une ligne ait un seul ressenti pour tous ses
+   essais ? Veux-tu garder une trace du flash (réussite au premier essai) plus tard ?
 3. **Style « bloc »** : comment afficher le style « bloc » des 30 voies de l'onglet Voie ?
 4. **Pastilles sur mobile** : elles se chevauchent à 100 % (28 paires). Les réduire, ouvrir le
    plan zoomé par défaut sur mobile, ou autre ?
@@ -217,7 +263,7 @@ données extraites de `carte.html`.
 
 ## Prochaines étapes possibles
 
-- Page de statistiques et d'évolution (mètres cumulés, cotations enchaînées, ressenti).
+- Page de statistiques et d'évolution (mètres cumulés, cotations réussies, taux de réussite, ressenti).
 - Sur le plan, marquer les relais déjà grimpés aujourd'hui.
 - Filtrer les voies par cotation, couleur ou profil.
 - Tester sur téléphone et ajuster la taille des points.

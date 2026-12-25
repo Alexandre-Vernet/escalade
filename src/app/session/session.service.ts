@@ -1,6 +1,11 @@
 import { Injectable, computed, effect, signal } from '@angular/core';
 import { ClimbRoute } from '../climbing/route.model';
-import { parseStoredEntries, toLocalDateKey } from './session-storage';
+import {
+  normalizeAttempts,
+  normalizeSuccesses,
+  parseStoredEntries,
+  toLocalDateKey,
+} from './session-storage';
 import { NewSessionEntry, SessionEntry } from './session.model';
 
 export const SESSION_STORAGE_KEY = 'escalade.entries';
@@ -19,12 +24,17 @@ export class SessionService {
     this.entries().filter((entry) => entry.date === this.today()),
   );
 
-  readonly todayMeters = computed(() =>
-    this.todayEntries().reduce((total, entry) => total + entry.heightM, 0),
+  readonly todayAttemptCount = computed(() =>
+    this.todayEntries().reduce((total, entry) => total + entry.attempts, 0),
   );
 
-  readonly todayToppedCount = computed(
-    () => this.todayEntries().filter((entry) => entry.topped).length,
+  readonly todaySuccessCount = computed(() =>
+    this.todayEntries().reduce((total, entry) => total + entry.successes, 0),
+  );
+
+  /** Mètres des montées réussies : un essai raté ne compte pas (hauteur atteinte inconnue). */
+  readonly todayMeters = computed(() =>
+    this.todayEntries().reduce((total, entry) => total + entry.heightM * entry.successes, 0),
   );
 
   constructor() {
@@ -34,14 +44,15 @@ export class SessionService {
   }
 
   add(route: ClimbRoute, details: NewSessionEntry): SessionEntry {
+    const attempts = normalizeAttempts(details.attempts);
     const entry: SessionEntry = {
       id: crypto.randomUUID(),
       routeId: route.id,
       date: this.today(),
       grade: route.grade,
       heightM: route.heightM ?? 0,
-      topped: details.topped,
-      flash: details.topped && details.flash,
+      attempts,
+      successes: normalizeSuccesses(details.successes, attempts),
       feeling: { ...details.feeling },
     };
 

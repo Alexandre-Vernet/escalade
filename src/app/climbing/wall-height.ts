@@ -1,5 +1,6 @@
 export const LOW_WALL_HEIGHT_M = 10;
 export const HIGH_WALL_HEIGHT_M = 15;
+export const BLOC_HEIGHT_M = 4;
 
 const LOW_WALL_FIRST_RELAIS = 3;
 const LOW_WALL_LAST_RELAIS = 17;

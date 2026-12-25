@@ -136,7 +136,7 @@ describe('RouteListPage', () => {
     click('button[type="submit"]');
 
     const [entry] = TestBed.inject(SessionService).todayEntries();
-    expect(entry).toMatchObject({ grade: '6a', topped: true });
+    expect(entry).toMatchObject({ grade: '6a', attempts: 1, successes: 1 });
     expect(element.querySelector('.toast')?.textContent).toContain('Orange · dièdre (6a)');
   });
 });

@@ -14,7 +14,7 @@ interface EntryRow {
   entry: SessionEntry;
   name: string;
   colorHex: string;
-  status: string;
+  details: string;
   feelings: string[];
 }
 
@@ -41,11 +41,11 @@ export class SessionPage {
   protected readonly isEmpty = computed(() => this.rows().length === 0);
 
   protected readonly summary = computed(() => {
-    const count = this.sessionService.todayEntries().length;
-    const topped = this.sessionService.todayToppedCount();
+    const attempts = this.sessionService.todayAttemptCount();
+    const successes = this.sessionService.todaySuccessCount();
     const meters = this.sessionService.todayMeters();
 
-    return `${plural(count, 'voie', 'voies')} · ${plural(topped, 'enchaînée', 'enchaînées')} · ${meters} m grimpés`;
+    return `${plural(attempts, 'essai', 'essais')} · ${plural(successes, 'réussite', 'réussites')} · ${meters} m grimpés`;
   });
 
   protected remove(entryId: string): void {
@@ -87,22 +87,18 @@ export class SessionPage {
       entry,
       name: route ? routeLabel(route) : 'Voie démontée',
       colorHex: route ? holdColorHex(route.color) : 'transparent',
-      status: this.statusOf(entry),
+      details: this.detailsOf(entry),
       feelings: FEELING_CRITERIA.map(
         (criterion) => `${criterion.label} : ${entry.feeling[criterion.key]}/${MAX_FEELING}`,
       ),
     };
   }
 
-  private statusOf(entry: SessionEntry): string {
-    if (entry.flash) {
-      return 'Flash ⚡';
-    }
-
-    if (entry.topped) {
-      return 'Enchaînée ✓';
-    }
-
-    return 'Pas enchaînée';
+  private detailsOf(entry: SessionEntry): string {
+    return [
+      plural(entry.attempts, 'essai', 'essais'),
+      plural(entry.successes, 'réussite', 'réussites'),
+      `${entry.heightM * entry.successes} m`,
+    ].join(' · ');
   }
 }

@@ -1,10 +1,19 @@
 import { Component, computed, input, linkedSignal, output } from '@angular/core';
-import { gradeLevel } from '../climbing/grade';
 import { holdColorHex } from '../climbing/hold-colors';
 import { routeLabel } from '../climbing/route-label';
 import { ClimbRoute } from '../climbing/route.model';
+import { CountStepper } from '../count-stepper/count-stepper';
 import { FEELING_CRITERIA } from '../session/feeling-criteria';
-import { DEFAULT_FEELING_VALUE, MAX_FEELING, MIN_FEELING } from '../session/session-storage';
+import {
+  DEFAULT_ATTEMPTS,
+  DEFAULT_FEELING_VALUE,
+  DEFAULT_SUCCESSES,
+  MAX_ATTEMPTS,
+  MAX_FEELING,
+  MIN_ATTEMPTS,
+  MIN_FEELING,
+  MIN_SUCCESSES,
+} from '../session/session-storage';
 import { Feeling, FeelingKey, NewSessionEntry } from '../session/session.model';
 
 const UNKNOWN_VALUE_LABEL = 'non renseigné';
@@ -19,6 +28,7 @@ function defaultFeeling(): Feeling {
 
 @Component({
   selector: 'app-route-detail',
+  imports: [CountStepper],
   templateUrl: './route-detail.html',
   styleUrl: './route-detail.scss',
 })
@@ -29,10 +39,19 @@ export class RouteDetail {
   protected readonly criteria = FEELING_CRITERIA;
   protected readonly minFeeling = MIN_FEELING;
   protected readonly maxFeeling = MAX_FEELING;
+  protected readonly minAttempts = MIN_ATTEMPTS;
+  protected readonly maxAttempts = MAX_ATTEMPTS;
+  protected readonly minSuccesses = MIN_SUCCESSES;
 
   // Le formulaire repart à zéro quand on change de voie.
-  protected readonly topped = linkedSignal({ source: this.route, computation: () => true });
-  protected readonly flash = linkedSignal({ source: this.route, computation: () => false });
+  protected readonly attempts = linkedSignal({
+    source: this.route,
+    computation: () => DEFAULT_ATTEMPTS,
+  });
+  protected readonly successes = linkedSignal({
+    source: this.route,
+    computation: () => DEFAULT_SUCCESSES,
+  });
   protected readonly feeling = linkedSignal({ source: this.route, computation: defaultFeeling });
 
   protected readonly title = computed(() => routeLabel(this.route()));
@@ -40,26 +59,12 @@ export class RouteDetail {
   protected readonly holdsLabel = computed(
     () => `Prises ${this.route().color ?? UNKNOWN_VALUE_LABEL}`,
   );
-  protected readonly level = computed(() => gradeLevel(this.route().grade) ?? 'non coté');
-  protected readonly height = computed(() => {
-    const heightM = this.route().heightM;
-
-    if (!heightM) {
-      return UNKNOWN_VALUE_LABEL;
-    }
-
-    return `${heightM} m`;
-  });
   protected readonly style = computed(() => this.route().style ?? UNKNOWN_VALUE_LABEL);
   protected readonly profile = computed(() => this.route().profile ?? UNKNOWN_VALUE_LABEL);
-  protected readonly flashDisabled = computed(() => !this.topped());
 
-  protected setTopped(checked: boolean): void {
-    this.topped.set(checked);
-
-    if (!checked) {
-      this.flash.set(false);
-    }
+  protected setAttempts(attempts: number): void {
+    this.attempts.set(attempts);
+    this.successes.update((successes) => Math.min(successes, attempts));
   }
 
   protected setFeeling(key: FeelingKey, value: string): void {
@@ -69,7 +74,14 @@ export class RouteDetail {
   protected submit(event: Event): void {
     event.preventDefault();
 
-    this.added.emit({ topped: this.topped(), flash: this.flash(), feeling: this.feeling() });
+    this.added.emit({
+      attempts: this.attempts(),
+      successes: this.successes(),
+      feeling: this.feeling(),
+    });
+
+    this.attempts.set(DEFAULT_ATTEMPTS);
+    this.successes.set(DEFAULT_SUCCESSES);
     this.feeling.set(defaultFeeling());
   }
 }

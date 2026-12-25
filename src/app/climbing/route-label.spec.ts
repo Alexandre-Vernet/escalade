@@ -29,4 +29,22 @@ describe('addedToSessionMessage', () => {
 
     expect(addedToSessionMessage(route)).toBe('Ajouté à ta séance : Orange · dièdre (6a)');
   });
+
+  it('indique les réussites et les essais dès qu’ils ne sont pas 1 sur 1', () => {
+    const route = {
+      id: '1',
+      sectorId: 'R3',
+      grade: '6a',
+      color: 'orange',
+      profile: 'dièdre',
+    } as const;
+
+    expect(addedToSessionMessage(route, 1, 1)).not.toContain('essai');
+    expect(addedToSessionMessage(route, 5, 2)).toBe(
+      'Ajouté à ta séance : Orange · dièdre (6a) · 2 réussites sur 5 essais',
+    );
+    expect(addedToSessionMessage(route, 1, 0)).toBe(
+      'Ajouté à ta séance : Orange · dièdre (6a) · 0 réussite sur 1 essai',
+    );
+  });
 });

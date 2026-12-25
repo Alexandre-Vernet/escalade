@@ -49,16 +49,17 @@ describe('GymMapPage', () => {
     const detail = element.querySelector('app-route-detail')!;
     expect(detail.querySelector('h2')?.textContent).toBe('Mauve · dièdre');
     expect(detail.textContent).toContain('7a');
-    expect(detail.textContent).toContain('expert');
     expect(detail.textContent).toContain('dièdre');
   });
 
-  it('affiche la hauteur de la voie : 10 m pour les relais bas, 15 m pour les hauts', () => {
+  it('n’affiche ni niveau de difficulté ni hauteur dans le détail', () => {
     click('button[aria-label^="Relais 3 "]');
-    expect(element.querySelector('app-route-detail .facts')?.textContent).toContain('10 m');
 
-    click('button[aria-label^="Relais 18 "]');
-    expect(element.querySelector('app-route-detail .facts')?.textContent).toContain('15 m');
+    const detail = element.querySelector('app-route-detail')!;
+    expect(detail.textContent).not.toMatch(/débutant|intermédiaire|confirmé|expert|niveau/i);
+    expect(detail.textContent).not.toMatch(/hauteur|d+ m/i);
+    expect(detail.querySelector('.facts')?.textContent).toContain('Style');
+    expect(detail.querySelector('.facts')?.textContent).toContain('Profil');
   });
 
   it('garde une pastille et un libellé pour une voie sans couleur', () => {
@@ -83,6 +84,19 @@ describe('GymMapPage', () => {
     expect(plan.style.width).toBe('100%');
   });
 
+  it('ajoute les essais et les réussites d’une voie en une fois', () => {
+    click('button[aria-label^="Relais 3 "]');
+    click('button[aria-label="Essais : un de plus"]');
+    click('button[aria-label="Essais : un de plus"]');
+    click('button[type="submit"]');
+
+    const sessionService = TestBed.inject(SessionService);
+    const [entry] = sessionService.todayEntries();
+    expect(entry).toMatchObject({ grade: '6a', attempts: 3, successes: 1 });
+    expect(sessionService.todayMeters()).toBe(10);
+    expect(element.querySelector('.toast')?.textContent).toContain('1 réussite sur 3 essais');
+  });
+
   it('ajoute la voie à la séance du jour avec le ressenti', () => {
     click('button[aria-label^="Relais 3 "]');
 
@@ -92,7 +106,7 @@ describe('GymMapPage', () => {
     click('button[type="submit"]');
 
     const [entry] = TestBed.inject(SessionService).todayEntries();
-    expect(entry).toMatchObject({ grade: '6a', topped: true, feeling: { arms: 5 } });
+    expect(entry).toMatchObject({ grade: '6a', attempts: 1, successes: 1, feeling: { arms: 5 } });
     expect(element.querySelector('.toast')?.textContent).toContain(
       'Ajouté à ta séance : Orange · dièdre (6a)',
     );
@@ -153,21 +167,13 @@ describe('GymMapPage', () => {
       expect(element.querySelector('.routes')).toBeNull();
     });
 
-    it('indique « non renseigné » pour la hauteur d’un bloc, que la salle ne donne pas', () => {
-      showBlocs();
-      click('button[aria-label^="Secteur 7 "]');
-
-      const facts = element.querySelector('app-route-detail .facts')!;
-      expect(facts.textContent).toContain('non renseigné');
-    });
-
     it('ajoute un bloc à la séance du jour', () => {
       showBlocs();
       click('button[aria-label^="Secteur 7 "]');
       click('button[type="submit"]');
 
       const [entry] = TestBed.inject(SessionService).todayEntries();
-      expect(entry).toMatchObject({ grade: '5a', topped: true });
+      expect(entry).toMatchObject({ grade: '5a', attempts: 1, successes: 1 });
     });
   });
 });

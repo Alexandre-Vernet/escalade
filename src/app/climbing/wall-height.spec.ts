@@ -1,4 +1,4 @@
-import { HIGH_WALL_HEIGHT_M, LOW_WALL_HEIGHT_M, relaisHeightM } from './wall-height';
+import { BLOC_HEIGHT_M, HIGH_WALL_HEIGHT_M, LOW_WALL_HEIGHT_M, relaisHeightM } from './wall-height';
 
 describe('relaisHeightM', () => {
   it('donne 10 m aux relais 3 à 17, bornes comprises', () => {
@@ -16,5 +16,11 @@ describe('relaisHeightM', () => {
     expect(relaisHeightM(18)).toBe(HIGH_WALL_HEIGHT_M);
     expect(relaisHeightM(25)).toBe(HIGH_WALL_HEIGHT_M);
     expect(relaisHeightM(42)).toBe(HIGH_WALL_HEIGHT_M);
+  });
+});
+
+describe('BLOC_HEIGHT_M', () => {
+  it('vaut 4 m pour tous les murs de blocs', () => {
+    expect(BLOC_HEIGHT_M).toBe(4);
   });
 });
