@@ -10,7 +10,7 @@ Dernière mise à jour : 25/12/2026.
 - Page « Séance » : **fonctionne**, mais les mètres grimpés valent 0 (hauteurs inconnues).
 - Statistiques et évolution : **à faire**.
 - Tests : 33 passent. Build de production : OK.
-- Git : un seul commit (`a0a4444`). Tout le travail sur la carte est **non commité**.
+- Git : tout est commité (`a0a4444`, `5c867f3` carte, `4bf3070` CI/Docker), sauf `carte.html`.
 
 ## Journal d'avancement
 
