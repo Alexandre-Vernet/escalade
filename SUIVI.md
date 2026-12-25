@@ -12,8 +12,7 @@ Dernière mise à jour : 25/12/2026.
 - Page « Séance » : **fonctionne**, mais les mètres grimpés valent 0 (hauteurs inconnues).
 - Statistiques et évolution : **à faire**.
 - Tests : 41 passent. Build de production : OK.
-- Git : voies, CI et Docker commités (`a0a4444`, `5c867f3`, `4bf3070`). **Non commité** : le
-  plan des blocs, `bloc.jpg` et `carte.html`.
+- Git : tout est commité, y compris les captures (`bloc.jpg`, `voie.jpg`) et `carte.html`.
 
 ## Journal d'avancement
 
