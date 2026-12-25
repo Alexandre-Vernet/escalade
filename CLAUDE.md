@@ -31,10 +31,13 @@ blocs 7). Les secteurs de blocs n'ont pas de numéros 8, 10 et 11 (absents de la
 Limites de cette source : les voies et blocs n'ont ni nom, ni hauteur, ni types de prises
 (`heightM` est donc absent : 0 m dans les mètres grimpés tant qu'il n'est pas renseigné),
 une voie n'a pas de couleur et une autre pas de style/profil, et le relais 25 n'apparaît
-pas sur la capture (position déduite entre 24 et 26). Sur le plan des blocs, les numéros
-sont illisibles sur la capture : **seul le secteur 7 est certain** (point bleu
-sélectionné, reconnu à ses 5 blocs) ; les 9 autres numéros sont une hypothèse (sens
-horaire depuis le haut à gauche) à vérifier dans l'application de la salle.
+pas sur la capture (sa position, entre 24 et 26, a été confirmée par l'utilisateur). Sur le
+plan des blocs, les numéros des secteurs 1 à 7, 9 et 12 ont été relevés sur une capture nette
+fournie par l'utilisateur ; l'emplacement du 13 (dans la grande salle, hors de cette
+capture) est confirmé lui aussi. `gym-data.spec.ts` fige cette disposition.
+
+La salle de blocs est à **un autre niveau** que le bas du plan des voies (relais 4 à 13,
+boutique) : c'est normal que `plan-albi-blocs.svg` la dessine au même endroit.
 
 Le suivi du projet (avancement, remarques, questions ouvertes) est dans `SUIVI.md` :
 le mettre à jour à chaque étape significative.
