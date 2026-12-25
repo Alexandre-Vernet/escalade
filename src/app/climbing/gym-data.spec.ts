@@ -83,6 +83,33 @@ describe('données de la salle', () => {
     }
   });
 
+  it('place les secteurs de blocs comme sur le plan de la salle', () => {
+    const at = (number: number) => SECTORS.find((sector) => sector.id === `S${number}`)!;
+    const roomSectors = sectorsOf('bloc').filter((sector) => sector.number !== 13);
+
+    // Rangée du bas, de gauche à droite : 1, 2, 3.
+    expect(at(1).x).toBeLessThan(at(2).x);
+    expect(at(2).x).toBeLessThan(at(3).x);
+    expect(at(1).y).toBeGreaterThan(85);
+    expect(at(2).y).toBeGreaterThan(85);
+    expect(at(3).y).toBeGreaterThan(85);
+
+    // Îlot central : 7 en haut, 5 à gauche, 6 à droite.
+    expect(at(5).x).toBeLessThan(at(7).x);
+    expect(at(7).x).toBeLessThan(at(6).x);
+    expect(at(7).y).toBeLessThan(at(5).y);
+    expect(at(7).y).toBeLessThan(at(6).y);
+
+    // Mur de droite : 4 au-dessus du 3. Mur de gauche : 9, à gauche de l'îlot.
+    expect(at(4).x).toBeGreaterThan(80);
+    expect(at(4).y).toBeLessThan(at(3).y);
+    expect(at(9).x).toBeLessThan(at(5).x);
+
+    // 12 est le point le plus haut de la salle de blocs ; 13 est dans la grande salle.
+    expect(Math.min(...roomSectors.map((sector) => sector.y))).toBe(at(12).y);
+    expect(at(13).y).toBeLessThan(at(12).y);
+  });
+
   it('deux secteurs d’un même plan ne sont jamais au même endroit', () => {
     for (const discipline of ['voie', 'bloc'] as const) {
       const sectors = sectorsOf(discipline);
