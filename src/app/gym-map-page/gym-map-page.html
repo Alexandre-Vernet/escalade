@@ -1,0 +1,59 @@
+<section class="page">
+  <h1>Plan de la salle</h1>
+  <p class="hint">Touche un point pour voir ses voies.</p>
+
+  <div class="card plan">
+    <!-- Plan provisoire : à remplacer par le vrai plan de la salle. -->
+    <svg class="floor" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="1" y="1" width="98" height="98" rx="2" />
+      <path d="M1 8 H99 M5 1 V99 M95 1 V99 M1 92 H40" />
+    </svg>
+
+    @for (pin of pins(); track pin.sector.id) {
+      <button
+        type="button"
+        class="pin"
+        [class.selected]="pin.selected"
+        [style.left.%]="pin.sector.x"
+        [style.top.%]="pin.sector.y"
+        [attr.aria-label]="pin.label"
+        [attr.aria-pressed]="pin.selected"
+        (click)="selectSector(pin.sector.id)"
+      >
+        @for (color of pin.colors; track $index) {
+          <span class="dot" [style.background]="color"></span>
+        }
+      </button>
+    }
+  </div>
+
+  @if (selectedSector(); as sector) {
+    <div class="card routes">
+      <h2>{{ sector.name }}</h2>
+      <ul>
+        @for (row of sectorRoutes(); track row.route.id) {
+          <li>
+            <button
+              type="button"
+              [class.selected]="row.selected"
+              [attr.aria-pressed]="row.selected"
+              (click)="selectRoute(row.route.id)"
+            >
+              <span class="dot" [style.background]="row.colorHex"></span>
+              <span class="name">{{ row.route.name }}</span>
+              <span class="grade">{{ row.route.grade }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+
+  @if (selectedRoute(); as route) {
+    <app-route-detail [route]="route" (added)="addToSession(route, $event)" />
+  }
+
+  @if (confirmation(); as message) {
+    <p class="toast" role="status">{{ message }}</p>
+  }
+</section>

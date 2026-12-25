@@ -1,0 +1,72 @@
+<article class="card detail">
+  <header>
+    <span class="swatch" [style.background]="colorHex()" aria-hidden="true"></span>
+    <div>
+      <h2>{{ route().name }}</h2>
+      <p class="hint">Prises {{ route().color }}</p>
+    </div>
+    <span class="grade">{{ route().grade }}</span>
+  </header>
+
+  <dl class="facts">
+    <div>
+      <dt>Niveau</dt>
+      <dd>{{ level() }}</dd>
+    </div>
+    <div>
+      <dt>Hauteur</dt>
+      <dd>{{ height() }}</dd>
+    </div>
+    <div>
+      <dt>Prises</dt>
+      <dd>{{ holdTypes() }}</dd>
+    </div>
+  </dl>
+
+  <form class="log" (submit)="submit($event)">
+    <h3>Ajouter à ma séance</h3>
+
+    <div class="checks">
+      <label>
+        <input
+          type="checkbox"
+          [checked]="topped()"
+          (change)="setTopped($any($event.target).checked)"
+        />
+        Enchaînée
+      </label>
+      <label>
+        <input
+          type="checkbox"
+          [checked]="flash()"
+          [disabled]="flashDisabled()"
+          (change)="flash.set($any($event.target).checked)"
+        />
+        Flash (du premier coup)
+      </label>
+    </div>
+
+    @for (criterion of criteria; track criterion.key) {
+      <label class="slider">
+        <span class="slider-label">
+          {{ criterion.label }}
+          <output>{{ feeling()[criterion.key] }}/{{ maxFeeling }}</output>
+        </span>
+        <input
+          type="range"
+          [min]="minFeeling"
+          [max]="maxFeeling"
+          step="1"
+          [value]="feeling()[criterion.key]"
+          (input)="setFeeling(criterion.key, $any($event.target).value)"
+        />
+        <span class="slider-ends" aria-hidden="true">
+          <span>{{ criterion.lowLabel }}</span>
+          <span>{{ criterion.highLabel }}</span>
+        </span>
+      </label>
+    }
+
+    <button type="submit" class="primary">Ajouter à ma séance</button>
+  </form>
+</article>

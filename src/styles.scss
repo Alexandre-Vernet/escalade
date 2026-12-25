@@ -1,0 +1,142 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f1ec;
+  --surface: #ffffff;
+  --surface-alt: #ebe5db;
+  --border: #d6cdbf;
+  --text: #2b2622;
+  --muted: #7a6f64;
+  --accent: #e0632a;
+  --accent-soft: #fbe5d9;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #1b1917;
+  --surface: #262321;
+  --surface-alt: #302c29;
+  --border: #45403b;
+  --text: #f1ece6;
+  --muted: #a89d92;
+  --accent: #f07b45;
+  --accent-soft: #3d2a20;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  line-height: 1.4;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: min(100% - 2rem, 40rem);
+  margin: 0 auto;
+  padding-top: 1.5rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+}
+
+.card {
+  margin: 0;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+
+.date,
+.hint {
+  margin: 0;
+  color: var(--muted);
+}
+
+.date::first-letter {
+  text-transform: uppercase;
+}
+
+.summary {
+  margin: 0;
+  font-weight: 600;
+}
+
+button.primary,
+button.ghost {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+button.primary {
+  border: none;
+  background: var(--accent);
+  color: #fff;
+}
+
+button.ghost {
+  min-height: 2.25rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 5.5rem;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--text);
+  color: var(--bg);
+
+  button {
+    border: none;
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    view-transition-name: none !important;
+  }
+}

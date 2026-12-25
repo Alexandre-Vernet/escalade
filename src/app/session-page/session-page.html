@@ -1,0 +1,35 @@
+<section class="page">
+  <h1>Ma séance</h1>
+  <p class="date">{{ date }}</p>
+  <p class="summary">{{ summary() }}</p>
+
+  @if (isEmpty()) {
+    <p class="card hint">Aucune voie pour l'instant : choisis-en une sur le plan.</p>
+  } @else {
+    <ul class="entries">
+      @for (row of rows(); track row.entry.id) {
+        <li class="card">
+          <div class="head">
+            <span class="dot" [style.background]="row.colorHex" aria-hidden="true"></span>
+            <span class="name">{{ row.name }}</span>
+            <span class="grade">{{ row.entry.grade }}</span>
+          </div>
+          <p class="hint">{{ row.status }} · {{ row.entry.heightM }} m</p>
+          <ul class="feelings">
+            @for (feeling of row.feelings; track $index) {
+              <li>{{ feeling }}</li>
+            }
+          </ul>
+          <button type="button" class="ghost" (click)="remove(row.entry.id)">Retirer</button>
+        </li>
+      }
+    </ul>
+  }
+
+  @if (pendingUndo()) {
+    <p class="toast" role="status">
+      Voie retirée de la séance
+      <button type="button" (click)="undo()">Annuler</button>
+    </p>
+  }
+</section>
